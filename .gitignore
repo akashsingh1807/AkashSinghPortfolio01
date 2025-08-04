@@ -32,3 +32,8 @@ dist-ssr
 .env.production.local
 .env*.local
 vercel.env
+
+# amplify
+.amplify
+amplify_outputs*
+amplifyconfiguration*
