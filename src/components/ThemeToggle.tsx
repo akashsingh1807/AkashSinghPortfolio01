@@ -9,7 +9,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useTheme } from '@/hooks/use-theme';
-import { motion } from 'framer-motion';
 
 const ThemeToggle = () => {
   const { theme, setTheme } = useTheme();
@@ -42,14 +41,9 @@ const ThemeToggle = () => {
           className="w-10 h-10 rounded-full bg-secondary/50 backdrop-blur-sm transition-all hover:bg-secondary"
           aria-label="Toggle theme"
         >
-          <motion.div
-            initial={{ rotate: 0 }}
-            animate={{ rotate: theme === 'dark' ? 180 : 0 }}
-            transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
-            className="relative w-6 h-6"
-          >
+          <div className="relative w-6 h-6 transition-transform duration-300" style={{ transform: theme === 'dark' ? 'rotate(180deg)' : 'rotate(0deg)' }}>
             {getThemeIcon()}
-          </motion.div>
+          </div>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-[120px]">

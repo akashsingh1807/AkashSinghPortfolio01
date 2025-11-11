@@ -17,6 +17,20 @@ export interface ProjectType {
 export const projectsData: ProjectType[] = [
   {
     id: 1,
+    title: 'Interactive Portfolio Website',
+    description:
+        'A modern, responsive portfolio website built with React, TypeScript, and Tailwind CSS. Features include an AI-powered chatbot assistant, dynamic theme switching, interactive project showcases, resume builder with PDF export, and smooth animations. The site demonstrates advanced frontend development skills with a focus on user experience, accessibility, and performance optimization. Includes a comprehensive blog section and real-time chat functionality.',
+    image: 'https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg',
+    tags: [
+      'React', 'TypeScript', 'Tailwind CSS', 'Vite', 'React Router',
+      'Shadcn/ui', 'Framer Motion', 'React Query', 'Lucide Icons',
+      'PDF Generation', 'Responsive Design', 'AI Integration', 'GitHub Pages'
+    ],
+    liveUrl: 'https://akashsingh01.github.io/',
+    githubUrl: 'https://github.com/Akashsingh01/akash.github.io',
+  },
+  {
+    id: 2,
     title: 'NextGen Healthcare ',
     description:
         'Working as a Senior Software Engineer in the healthcare domain, contributing to the development and enhancement of healthcare solutions. Involved in designing and developing scalable, high-performance applications using Java, Spring Boot, and Microservices architecture. Responsible for building and optimizing RESTful APIs, ensuring seamless integration with healthcare data systems, and implementing cloud-based solutions for improved efficiency.',
@@ -31,7 +45,7 @@ export const projectsData: ProjectType[] = [
   }
 ,
   {
-    id: 2,
+    id: 3,
     title: 'Network Automation - OpenText',
     description:
         'Working as a Senior Software Engineer in the development and containerization of products for compliance, monitoring, and provisioning of large-scale network devices. Designed and implemented high-performance REST APIs, migrated the codebase from Java 8 to Java 11, and automated test cases to enhance efficiency. Contributed to the scalability and deployment of microservices using Docker and cloud platforms like AWS and Azure.',
@@ -45,7 +59,7 @@ export const projectsData: ProjectType[] = [
     githubUrl: '#',
   },
   {
-    id: 3,
+    id: 4,
     title: 'Frontier - Business Licensing Platform (Singapore Government)',
     description:
         'Contributed to the development of Frontier, a one-stop Business Licensing platform for Singapore Community end-users, under the Singapore Government. Worked on implementing various licenses, developing and maintaining RESTful APIs, and handling production defect resolution. Involved in backend development using Spring MVC, Java, Hibernate, and MySQL, and frontend development using JSP, JavaScript, jQuery, HTML, and CSS. Ensured seamless integration between modules and optimized system performance.',
@@ -59,7 +73,7 @@ export const projectsData: ProjectType[] = [
     githubUrl: '#',
   },
   {
-    id: 4,
+    id: 5,
     title: 'Traffic Analyzer for HTTP/HTTPS',
     description:
       'A web application that monitors and analyzes HTTP\'s encrypted traffic for security, enabling attack detection and preventing information leakage.',
@@ -69,7 +83,7 @@ export const projectsData: ProjectType[] = [
     githubUrl: '#',
   },
   {
-    id: 5,
+    id: 6,
     title: 'Complaint Tracking Automation System',
     description:
       'A Java application that provides an interface for clients to register complaints/grievances which are then automatically processed by the company.',
@@ -79,7 +93,7 @@ export const projectsData: ProjectType[] = [
     githubUrl: '#',
   },
   {
-    id: 6,
+    id: 7,
     title: 'Project RED',
     description:
       'An innovative system that leverages cutting-edge technology to deliver real-time data processing and analytics for enterprise applications.',
@@ -89,7 +103,7 @@ export const projectsData: ProjectType[] = [
     githubUrl: '#',
   },
   {
-    id: 7,
+    id: 8,
     title: 'Open Banking API',
     description:
       'Developed critical modules for Open Banking APIs that facilitate secure and standardized financial data sharing between institutions.',
@@ -99,7 +113,7 @@ export const projectsData: ProjectType[] = [
     githubUrl: '#',
   },
   {
-    id: 8,
+    id: 9,
     title: 'CICD Pipeline Optimization',
     description:
       'Improved deployment efficiency by optimizing CI/CD pipelines, reducing build times and enhancing automated testing coverage.',

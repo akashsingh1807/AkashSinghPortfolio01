@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -52,16 +51,9 @@ const Navigation = () => {
             className="relative z-10 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 rounded-md"
             aria-label="Go to homepage"
           >
-            <motion.div
-              className="text-2xl font-bold"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
+            <div className="text-2xl font-bold transition-transform hover:scale-105">
               <span className="gradient-text">Akash</span>
-            </motion.div>
+            </div>
           </a>
 
           {/* Desktop Navigation */}
@@ -77,11 +69,7 @@ const Navigation = () => {
               >
                 {link.label}
                 {activeSection === link.href.substring(1) && (
-                  <motion.span
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-sky-400"
-                    layoutId="activeSection"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-sky-400" />
                 )}
               </a>
             ))}
@@ -109,43 +97,37 @@ const Navigation = () => {
       </div>
 
       {/* Mobile Navigation Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id="mobile-menu"
-            className="fixed inset-0 bg-background/95 backdrop-blur-md md:hidden z-40"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            aria-hidden={!isOpen}
-          >
-            <div className="flex flex-col items-center justify-center h-full space-y-8">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className={`text-2xl transition-colors ${
-                    activeSection === link.href.substring(1)
-                      ? 'text-sky-400 font-medium'
-                      : 'text-foreground/80 hover:text-sky-400'
-                  }`}
-                  onClick={() => setIsOpen(false)}
-                  aria-current={activeSection === link.href.substring(1) ? 'page' : undefined}
-                >
-                  {link.label}
-                </a>
-              ))}
-              <Button
-                className="mt-4 hover-highlight"
-                aria-label="Download resume"
+      {isOpen && (
+        <div
+          id="mobile-menu"
+          className="fixed inset-0 bg-background/95 backdrop-blur-md md:hidden z-40 transition-opacity"
+          aria-hidden={!isOpen}
+        >
+          <div className="flex flex-col items-center justify-center h-full space-y-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`text-2xl transition-colors ${
+                  activeSection === link.href.substring(1)
+                    ? 'text-sky-400 font-medium'
+                    : 'text-foreground/80 hover:text-sky-400'
+                }`}
+                onClick={() => setIsOpen(false)}
+                aria-current={activeSection === link.href.substring(1) ? 'page' : undefined}
               >
-                Resume
-              </Button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                {link.label}
+              </a>
+            ))}
+            <Button
+              className="mt-4 hover-highlight"
+              aria-label="Download resume"
+            >
+              Resume
+            </Button>
+          </div>
+        </div>
+      )}
     </header>
   );
 };
