@@ -6,7 +6,7 @@ const AnimatedGlobe: React.FC = () => {
     <div className="w-full h-full flex items-center justify-center relative">
       {/* Main globe */}
       <motion.div
-        className="relative w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48"
+        className="relative w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64"
         animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
       >
@@ -21,7 +21,7 @@ const AnimatedGlobe: React.FC = () => {
           return (
             <motion.div
               key={index}
-              className="absolute w-2 h-2 bg-primary rounded-full"
+              className="absolute w-2 h-2 md:w-3 md:h-3 bg-primary rounded-full shadow-lg shadow-primary/50"
               style={{
                 top: '50%',
                 left: '50%',
@@ -48,7 +48,7 @@ const AnimatedGlobe: React.FC = () => {
         {['<', '>', '{', '}', '(', ')'].map((symbol, index) => (
           <motion.div
             key={index}
-            className="absolute text-primary/60 font-mono text-lg md:text-xl"
+            className="absolute text-primary/60 font-mono text-base sm:text-lg md:text-xl lg:text-2xl font-bold"
             style={{
               top: `${20 + (index * 12)}%`,
               left: `${15 + (index * 15)}%`,
@@ -71,7 +71,7 @@ const AnimatedGlobe: React.FC = () => {
 
       {/* Center glow */}
       <motion.div
-        className="absolute inset-0 rounded-full bg-primary/10"
+        className="absolute inset-0 rounded-full bg-primary/10 blur-xl"
         animate={{
           scale: [1, 1.2, 1],
           opacity: [0.3, 0.6, 0.3],

@@ -19,10 +19,6 @@ import { logger } from "./utils/logger";
 
 // Lazy load pages for better performance
 const Index = React.lazy(() => import("./pages/Index"));
-const Blog = React.lazy(() => import("./pages/Blog"));
-const BlogPost = React.lazy(() => import("./pages/BlogPost"));
-const Resume = React.lazy(() => import("./pages/Resume"));
-const ResumeBuilder = React.lazy(() => import("./pages/ResumeBuilder"));
 const NotFound = React.lazy(() => import("./pages/NotFound"));
 
 
@@ -80,10 +76,6 @@ function App(): JSX.Element {
                 <Suspense fallback={<SuspenseFallback message="Loading page..." />}>
                   <Routes>
                     <Route path="/" element={<Index />} />
-                    <Route path="/blog" element={<Blog />} />
-                    <Route path="/blog/:slug" element={<BlogPost />} />
-                    <Route path="/resume" element={<Resume />} />
-                    <Route path="/resume-builder" element={<ResumeBuilder />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </Suspense>

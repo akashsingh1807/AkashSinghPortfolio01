@@ -1,10 +1,6 @@
 
-import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Building2, MapPin, Calendar, Briefcase, ExternalLink } from 'lucide-react';
-import * as THREE from 'three';
-import { useTheme } from '@/hooks/use-theme';
 
 const experiences = [
   {
@@ -51,99 +47,6 @@ const experiences = [
 ];
 
 const SkillTimeline = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const sceneRef = useRef<THREE.Scene | null>(null);
-  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
-  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
-  const particlesRef = useRef<THREE.Points | null>(null);
-  const { theme } = useTheme();
-
-  useEffect(() => {
-    if (!canvasRef.current) return;
-
-    // Initialize Three.js scene
-    const scene = new THREE.Scene();
-    sceneRef.current = scene;
-
-    // Setup camera
-    const camera = new THREE.PerspectiveCamera(
-      75,
-      canvasRef.current.clientWidth / canvasRef.current.clientHeight,
-      0.1,
-      1000
-    );
-    camera.position.z = 5;
-    cameraRef.current = camera;
-
-    // Setup renderer
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvasRef.current,
-      alpha: true,
-      antialias: true
-    });
-    renderer.setSize(canvasRef.current.clientWidth, canvasRef.current.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    rendererRef.current = renderer;
-
-    // Create particles
-    const particlesGeometry = new THREE.BufferGeometry();
-    const particlesCount = 2000;
-    const posArray = new Float32Array(particlesCount * 3);
-
-    for (let i = 0; i < particlesCount * 3; i++) {
-      posArray[i] = (Math.random() - 0.5) * 5;
-    }
-
-    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-
-    // Use primary color based on theme
-    const particleColor = theme === 'dark' ? '#3B82F6' : '#2563EB';
-
-    const particlesMaterial = new THREE.PointsMaterial({
-      size: 0.005,
-      color: particleColor,
-      transparent: true,
-      opacity: 0.8,
-      blending: THREE.AdditiveBlending
-    });
-
-    const particles = new THREE.Points(particlesGeometry, particlesMaterial);
-    scene.add(particles);
-    particlesRef.current = particles;
-
-    // Animation
-    const animate = () => {
-      requestAnimationFrame(animate);
-
-      if (particlesRef.current) {
-        particlesRef.current.rotation.y += 0.0005;
-        particlesRef.current.rotation.x += 0.0002;
-      }
-
-      renderer.render(scene, camera);
-    };
-
-    animate();
-
-    // Handle resize
-    const handleResize = () => {
-      if (!canvasRef.current || !cameraRef.current || !rendererRef.current) return;
-
-      cameraRef.current.aspect = canvasRef.current.clientWidth / canvasRef.current.clientHeight;
-      cameraRef.current.updateProjectionMatrix();
-      rendererRef.current.setSize(canvasRef.current.clientWidth, canvasRef.current.clientHeight);
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      if (rendererRef.current) {
-        rendererRef.current.dispose();
-      }
-    };
-  }, [theme]);
-
   return (
     <section id="experience" className="py-20 relative overflow-hidden">
       {/* Background gradients */}
@@ -152,20 +55,11 @@ const SkillTimeline = () => {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(var(--primary),0.1),transparent_50%)]" />
       </div>
 
-      {/* 3D Canvas */}
-      <div className="absolute inset-0 -z-5">
-        <canvas
-          ref={canvasRef}
-          className="w-full h-full opacity-30"
-          style={{ position: 'absolute', top: 0, left: 0 }}
-        />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
-        <div className="mb-16 text-center">
-          <h2 className="text-sm uppercase tracking-wider text-muted-foreground mb-2">My Journey</h2>
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 xl:px-12">
+        <div className="mb-12 md:mb-16 text-center">
+          <h2 className="text-xs md:text-sm uppercase tracking-wider text-muted-foreground mb-2">My Journey</h2>
           <h3 className="section-heading">Career Timeline</h3>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto px-4">
             Explore my professional journey through the years, highlighting key skills, projects, and milestones that have shaped my career in software development.
           </p>
         </div>
@@ -176,15 +70,11 @@ const SkillTimeline = () => {
           <div className="absolute left-1/2 top-0 bottom-0 w-0.5 transform -translate-x-1/2 bg-gradient-to-b from-primary/30 via-primary to-primary/30 hidden md:block" />
 
           {experiences.map((exp, index) => (
-            <motion.div
+            <div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
               className={cn(
-                'relative mb-16 md:mb-32 last:mb-0',
-                'grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16'
+                'relative mb-8 md:mb-16 lg:mb-32 last:mb-0',
+                'grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-16'
               )}
             >
               {/* Content positioning based on index */}
@@ -192,20 +82,14 @@ const SkillTimeline = () => {
                 'relative z-10',
                 index % 2 === 0 ? 'md:col-start-1' : 'md:col-start-2'
               )}>
-                {/* Content card with glassmorphism effect */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4 }}
-                  className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl p-6 shadow-lg hover:shadow-primary/10 transition-all duration-300"
-                >
-                  <div className="flex items-start gap-4">
+                {/* Content card */}
+                <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl p-4 md:p-6 shadow-lg hover:shadow-primary/10 transition-shadow duration-300">
+                  <div className="flex items-start gap-3 md:gap-4">
                     <a
                       href={exp.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-16 h-16 rounded-lg bg-background/50 p-2 flex items-center justify-center shadow-lg border border-border/50 hover:border-primary/50 transition-colors hover:shadow-primary/20"
+                      className="w-12 h-12 md:w-16 md:h-16 rounded-lg bg-background/50 p-2 flex items-center justify-center shadow-lg border border-border/50 hover:border-primary/50 transition-colors hover:shadow-primary/20 flex-shrink-0"
                     >
                       <img
                         src={exp.logo}
@@ -213,34 +97,34 @@ const SkillTimeline = () => {
                         className="w-full h-full object-contain"
                       />
                     </a>
-                    <div className="flex-1">
-                      <div className="flex flex-col gap-2">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-col gap-1.5 md:gap-2">
                         <div className="flex items-center gap-2">
-                          <Building2 size={16} className="text-primary" />
+                          <Building2 size={14} className="text-primary flex-shrink-0" />
                           <a
                             href={exp.website}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group flex items-center gap-1"
+                            className="group flex items-center gap-1 min-w-0"
                           >
-                            <h4 className="text-xl font-bold text-primary group-hover:text-primary/80 transition-colors">
+                            <h4 className="text-base md:text-xl font-bold text-primary group-hover:text-primary/80 transition-colors truncate">
                               {exp.company}
                             </h4>
-                            <ExternalLink size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                           </a>
                         </div>
-                        <h5 className="text-lg font-semibold">{exp.role}</h5>
-                        <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
-                          <Briefcase size={16} />
+                        <h5 className="text-sm md:text-lg font-semibold">{exp.role}</h5>
+                        <div className="flex flex-wrap items-center gap-1.5 md:gap-2 text-xs md:text-sm text-muted-foreground">
+                          <Briefcase size={14} className="flex-shrink-0" />
                           <span>{exp.type}</span>
-                          <Calendar size={16} className="ml-2" />
+                          <Calendar size={14} className="ml-1 md:ml-2 flex-shrink-0" />
                           <span>{exp.duration}</span>
                         </div>
-                        <div className="flex items-center gap-2 text-muted-foreground">
-                          <MapPin size={16} />
-                          <span>{exp.location}</span>
+                        <div className="flex items-start gap-1.5 md:gap-2 text-xs md:text-sm text-muted-foreground">
+                          <MapPin size={14} className="flex-shrink-0 mt-0.5" />
+                          <span className="flex-1">{exp.location}</span>
                           {exp.isRemote && (
-                            <span className="px-2 py-0.5 text-xs bg-primary/10 text-primary rounded-full">
+                            <span className="px-2 py-0.5 text-xs bg-primary/10 text-primary rounded-full flex-shrink-0">
                               Remote
                             </span>
                           )}
@@ -249,41 +133,29 @@ const SkillTimeline = () => {
                     </div>
                   </div>
 
-                  {/* Skills with gradient hover effect */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    className="flex flex-wrap gap-2 mt-4"
-                  >
+                  {/* Skills */}
+                  <div className="flex flex-wrap gap-1.5 md:gap-2 mt-3 md:mt-4">
                     {exp.skills.map((skill, skillIndex) => (
-                      <motion.span
+                      <span
                         key={skillIndex}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.3, delay: skillIndex * 0.1 }}
                         className={cn(
-                          "px-3 py-1 text-sm rounded-full transition-all duration-300",
+                          "px-2 md:px-3 py-0.5 md:py-1 text-xs md:text-sm rounded-full transition-colors duration-300",
                           "bg-gradient-to-r from-primary/10 to-primary/5 text-primary",
                           "hover:from-primary/20 hover:to-primary/10"
                         )}
                       >
                         {skill}
-                      </motion.span>
+                      </span>
                     ))}
-                  </motion.div>
-                </motion.div>
+                  </div>
+                </div>
               </div>
 
               {/* Timeline node */}
               <div className="absolute left-1/2 top-6 -translate-x-1/2 hidden md:block">
-                <div className="w-5 h-5 rounded-full bg-primary relative z-10">
-                  <div className="absolute inset-0 rounded-full bg-primary/30 animate-ping" />
-                </div>
+                <div className="w-5 h-5 rounded-full bg-primary relative z-10" />
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

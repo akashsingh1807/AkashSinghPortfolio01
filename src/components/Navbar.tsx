@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
 import LogoAnimation from './LogoAnimation';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -113,35 +113,6 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection = 'hero' }) => {
               {section.charAt(0).toUpperCase() + section.slice(1)}
             </button>
           ))}
-          <Link
-            to="/blog"
-            className={cn(
-              navItemStyles,
-              activeSection === 'blog' ? 'text-primary font-semibold' : ''
-            )}
-          >
-            AI-Powered Content Hub
-          </Link>
-
-          <Link
-            to="/resume"
-            className={cn(
-              navItemStyles,
-              activeSection === 'resume' ? 'text-primary font-semibold' : ''
-            )}
-          >
-            Resume Enhancer
-          </Link>
-
-          <Link
-            to="/resume-builder"
-            className={cn(
-              navItemStyles,
-              activeSection === 'resume-builder' ? 'text-primary font-semibold' : ''
-            )}
-          >
-            Resume Builder
-          </Link>
 
           <ThemeToggle />
         </div>
@@ -168,47 +139,15 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection = 'hero' }) => {
         )}
       >
         <div className="flex flex-col items-center justify-center h-full space-y-8 px-4 safe-bottom">
-          {['about', 'projects', 'skills', 'contact'].map((section, index) => (
+          {['about', 'projects', 'skills', 'contact'].map((section) => (
             <button
               key={section}
-              className={cn(
-                'text-xl font-medium hover:text-primary transition-colors duration-200 touch-button animate-mobile-slide-up bg-transparent border-none p-0 cursor-pointer inline-flex items-center justify-center',
-                { 'animation-delay-100': index === 1 },
-                { 'animation-delay-200': index === 2 },
-                { 'animation-delay-300': index === 3 }
-              )}
+              className="text-xl font-medium hover:text-primary transition-colors duration-200 touch-button bg-transparent border-none p-0 cursor-pointer inline-flex items-center justify-center"
               onClick={() => handleSectionNavigation(section)}
-              style={{ animationDelay: `${index * 100}ms` }}
             >
               {section.charAt(0).toUpperCase() + section.slice(1)}
             </button>
           ))}
-          <Link
-            to="/blog"
-            className="text-xl font-medium hover:text-primary transition-colors duration-200 touch-button animate-mobile-slide-up inline-flex items-center justify-center"
-            style={{ animationDelay: '400ms' }}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            AI-Powered Content Hub
-          </Link>
-
-          <Link
-            to="/resume"
-            className="text-xl font-medium hover:text-primary transition-colors duration-200 touch-button animate-mobile-slide-up inline-flex items-center justify-center"
-            style={{ animationDelay: '500ms' }}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            Resume Enhancer
-          </Link>
-
-          <Link
-            to="/resume-builder"
-            className="text-xl font-medium hover:text-primary transition-colors duration-200 touch-button animate-mobile-slide-up inline-flex items-center justify-center"
-            style={{ animationDelay: '600ms' }}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            Resume Builder
-          </Link>
         </div>
       </div>
     </nav>
