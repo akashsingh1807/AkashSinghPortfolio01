@@ -34,7 +34,7 @@ const Hero = () => {
 
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-center">
         {/* Left side - Text content */}
-        <div className="space-y-4 md:space-y-6 lg:space-y-8 order-2 lg:order-1">
+        <div className="space-y-4 md:space-y-6 lg:space-y-8 order-1 lg:order-1 text-center lg:text-left">
           <p className="text-muted-foreground tracking-wider uppercase text-xs md:text-sm">
             Hello, I'm
           </p>
@@ -94,7 +94,7 @@ const Hero = () => {
         </div>
 
         {/* Right side - Simple visual element */}
-        <div className="relative h-[250px] md:h-[350px] lg:h-[450px] xl:h-[500px] w-full order-1 lg:order-2 flex items-center justify-center">
+        <div className="relative hidden sm:flex h-[250px] md:h-[350px] lg:h-[450px] xl:h-[500px] w-full order-2 lg:order-2 items-center justify-center">
           <div className="w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-full bg-gradient-to-br from-primary/20 via-accent/20 to-sky-400/20 blur-3xl" />
         </div>
       </div>
