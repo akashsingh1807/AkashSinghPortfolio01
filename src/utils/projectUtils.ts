@@ -121,6 +121,28 @@ export const projectsData: ProjectType[] = [
     tags: ['Jenkins', 'Docker', 'Kubernetes', 'DevOps', 'CI/CD'],
     liveUrl: '#',
     githubUrl: '#',
+  },
+  {
+    id: 10,
+    title: 'Filming Eye Studio',
+    description:
+      'A bold, cinematic web experience crafted for a film production studio, covering branding, dark-mode visual system, and a showcase-ready marketing site.',
+    image: 'images/filming-eye/hero.jpg',
+    tags: ['Product Design', 'Branding', 'Web Design', 'Adobe XD', 'Illustrator', 'Photoshop', 'Zeplin'],
+    liveUrl: 'https://filmingeye.com/',
+    githubUrl: '#',
+    attribution: "Case study adapted from Saurabh Rai's portfolio",
+  },
+  {
+    id: 11,
+    title: 'Elevito Design Agency',
+    description:
+      'A gradient-rich identity and responsive portfolio crafted for a college-born design agency, highlighting brand storytelling, digital visuals, and motion.',
+    image: 'images/elevito/elevito-thumbnail.jpg',
+    tags: ['Product Design', 'Branding', 'Visual Identity', 'Web Design', 'Motion'],
+    liveUrl: '#',
+    githubUrl: '#',
+    attribution: "Case study adapted from Saurabh Rai's portfolio",
   }
 ];
 

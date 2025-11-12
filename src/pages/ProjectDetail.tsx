@@ -5,13 +5,636 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { projectsData, fallbackImage } from '@/utils/projectUtils';
-import { useEffect } from 'react';
+import type { ProjectType } from '@/utils/projectUtils';
+import { useEffect, type ReactNode } from 'react';
+
+const filmingEyeImage = (file: string) => `/images/filming-eye/${file}`;
+const elevitoImage = (file: string) => `/images/elevito/${file}`;
+
+const TextSection = ({ heading, highlight, children, variant }: { heading: string; highlight?: string; children: ReactNode; variant?: 'accent' }) => (
+  <section className={`fe-section${variant === 'accent' ? ' fe-section-accent' : ''}`}>
+    <div className="fe-container">
+      <div className="fe-section-header">
+        <h2 className="fe-section-title">
+          {heading}
+          {highlight ? <span className="fe-section-highlight">{highlight}</span> : null}
+        </h2>
+      </div>
+      <div className="fe-section-content">{children}</div>
+    </div>
+  </section>
+);
+
+const ElevitoSection = ({ heading, children, variant }: { heading: string; children: ReactNode; variant?: 'accent' }) => (
+  <section className={`el-section${variant === 'accent' ? ' el-section-accent' : ''}`}>
+    <div className="el-container">
+      <div className="el-section-header">
+        <h2 className="el-section-title">{heading}</h2>
+      </div>
+      <div className="el-section-content">{children}</div>
+    </div>
+  </section>
+);
+
+const ElevitoCaseStudy = ({ project }: { project: ProjectType }) => {
+  const infoBlocks = [
+    { title: 'Timeframe', content: <>October 2018 - March 2019<br />5 Month</> },
+    { title: 'Tools', content: <>Adobe Creative Suite, Zeplin,<br />Pen-Paper and lots of Ice-Tea</> },
+    { title: 'Role', content: <>Art direction, Research,<br />Content Strategy, UX, Order Pizza</> },
+    { title: 'Team', content: <>Shekhar, Govind, Fahad, Abhishek,<br />Saurabh, Yash, Zainab and Me</> }
+  ];
+
+  const researchImages = [
+    { file: 'elevito-ideation-1.jpg', alt: 'Elevito ideation sketches' },
+    { file: 'elevito-ideation-2.jpg', alt: 'Elevito research boards' }
+  ];
+
+  const wireframes = [
+    { file: 'elevito-wireframe-cyan.jpg', mobile: 'elevito-wireframe-cyan-mobile.jpg', caption: 'Initial layout and website theme.', alt: 'Elevito wireframe exploration with cyan palette' },
+    { file: 'elevito-wireframe-final.jpg', mobile: 'elevito-wireframe-final-mobile.jpg', caption: 'Final layout: Updated hero image and thumbnail later on.', alt: 'Elevito final wireframe layout' }
+  ];
+
+  const mobileShowcase = [
+    { file: 'elevito-web-mobile-1.jpg', mobile: 'elevito-web-mobile-1-mobile.jpg', caption: 'Elevito: Mobile hero screen set 1.', alt: 'Elevito mobile hero screen set 1' },
+    { file: 'elevito-web-mobile-2.jpg', mobile: 'elevito-web-mobile-2-mobile.jpg', caption: 'Elevito: Mobile hero screen set 2.', alt: 'Elevito mobile hero screen set 2' }
+  ];
+
+  const webShowcase = [
+    { file: 'elevito-web-1.jpg', alt: 'Elevito website homepage exploration' },
+    { file: 'elevito-web-2.jpg', alt: 'Elevito website presentation layout' },
+    { file: 'elevito-web-3.jpg', alt: 'Elevito website responsive view' }
+  ];
+
+  const finalAssets = [
+    { file: 'elevito-design-system.jpg', alt: 'Elevito design system overview' },
+    { file: 'elevito-usage-guide.jpg', mobile: 'elevito-usage-guide-mobile.jpg', alt: 'Elevito branding usage guide' },
+    { file: 'elevito-team-pic.jpg', mobile: 'elevito-team-pic-mobile.jpg', alt: 'Elevito team photograph' },
+    { file: 'elevito-contact.jpg', mobile: 'elevito-contact-mobile.jpg', alt: 'Elevito contact mockup' }
+  ];
+
+  const keyFocus = [
+    'Research',
+    'Ideation',
+    'Taking design meetings',
+    'Collaborating with developers',
+    'Creative direction',
+    'Drank lots of IceTea',
+    'Exporting assets',
+    'Wireframing',
+    'Testing with users',
+    'Creating a design system',
+    'Branding',
+    'Defending UX decisions'
+  ];
+
+  return (
+    <div className="elevito-page">
+      <div className="el-nav">
+        <Link to="/project/10" className="el-nav-link" aria-label="Previous project">
+          <img src={elevitoImage('img-arrow.svg')} alt="Previous project" className="el-nav-arrow el-nav-arrow-prev" />
+        </Link>
+        <div className="el-nav-counter">
+          <span>05</span>
+          <span>/</span>
+          <span>22</span>
+        </div>
+        <Link to="/project/1" className="el-nav-link" aria-label="Next project">
+          <img src={elevitoImage('img-arrow.svg')} alt="Next project" className="el-nav-arrow" />
+        </Link>
+      </div>
+
+      <div className="el-back-bar">
+        <Link to="/" className="el-back-link">
+          <ArrowLeft className="el-back-icon" />
+          Back to Portfolio
+        </Link>
+        <div className="el-links">
+          {project.liveUrl !== '#' ? (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live Site</a>
+          ) : null}
+          {project.githubUrl && project.githubUrl !== '#' ? (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">Source</a>
+          ) : null}
+        </div>
+      </div>
+
+      <section className="el-hero el-container">
+        <div className="el-meta">
+          <span>October 2018 - March 2019</span>
+          <span>elevito.com</span>
+          <span>Product Design</span>
+        </div>
+        <h1 className="el-hero-title">Elevito: The making of a design company from college dreams to a real-world creative agency.</h1>
+        <p className="el-hero-subtitle">Building a design-driven brand from scratch while learning, experimenting, and pushing creative boundaries.</p>
+        <div className="el-hero-image">
+          <picture>
+            <source media="(max-width: 768px)" srcSet={elevitoImage('elevito-hero-mobile.jpg')} />
+            <img src={elevitoImage('elevito-hero.jpg')} alt="Elevito hero visual" />
+          </picture>
+        </div>
+      </section>
+
+      <section className="el-info-strip">
+        <div className="el-container">
+          <div className="el-info-grid">
+            {infoBlocks.map((block) => (
+              <div key={block.title} className="el-info-card">
+                <h5>{block.title}</h5>
+                <p>{block.content}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ElevitoSection heading="Preface" variant="accent">
+        <p>
+          Elevito is a digital design agency based in India, founded by some of my close friends, including Yash Srivastava and me. Digital design was the primary motivation behind its creation. We happened to have skills and passion for digital product design and development.
+        </p>
+        <p>
+          With little knowledge but a lot of enthusiasm for learning, we aimed to create a small agency where we could work together on digital products for the clients we onboarded.
+        </p>
+      </ElevitoSection>
+
+      <ElevitoSection heading="The Making of Elevito" variant="accent">
+        <p>
+          The idea of Elevito started around 2017 while I was still pursuing Computer Science Engineering in Lucknow. Some of my friends were highly skilled in web development, and we all wanted to work on something meaningful together. One night, an opportunity came my way under the guidance of a senior, and we grabbed it.
+        </p>
+        <p>
+          Coming up with the name Elevito was a challenge in itself. It was envisioned as a design company dedicated to delivering high-quality content that brands truly deserve. The journey began in my seventh semester when my friends and I decided to build something of our own.
+        </p>
+        <p>
+          We started to envision how the Elevito brand would look. The first step as a designer was to create its brand identity and start working on the website design. After multiple iterations and creative explorations, a split-layout visual caught my attention, forming the foundation of Elevito&apos;s design concept.
+        </p>
+        <p>
+          It was an opportunity for us to challenge our creativity without fixing any constraints or barriers.
+        </p>
+      </ElevitoSection>
+
+      <section className="el-quote">
+        <blockquote>
+          The goal was to create a showcase website where we could present our work to potential clients, demonstrating that we were the right team for their needs.
+        </blockquote>
+      </section>
+
+      <ElevitoSection heading="Website Ideation and Research" variant="accent">
+        <p>
+          After initial paper wireframe sketches and feedback from other designers, we iterated on layouts that were both fun and as fluid as possible. We evaluated each idea with the development team to ensure feasibility before moving forward.
+        </p>
+      </ElevitoSection>
+
+      <section className="el-research-gallery">
+        <div className="el-container">
+          <div className="el-research-grid">
+            {researchImages.map((item) => (
+              <figure key={item.file} className="el-research-card">
+                <img src={elevitoImage(item.file)} alt={item.alt} />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ElevitoSection heading="Art Direction + Design" variant="accent">
+        <p>
+          Once the layout and content strategy were in place, it was time to define a theme and color palette. A gradient theme with a bold shade of red became the primary signature for the brand.
+        </p>
+      </ElevitoSection>
+
+      <section className="el-gradient-callout el-gradient-blue">
+        <div className="el-gradient-inner">
+          <h3>Go Beyond</h3>
+          <img src={elevitoImage('go-beyond.svg')} alt="Go Beyond icon" />
+        </div>
+      </section>
+
+      <section className="el-media-gallery">
+        <div className="el-container">
+          <div className="el-media-grid">
+            {wireframes.map((item) => (
+              <figure key={item.file} className="el-media-card">
+                <picture>
+                  {item.mobile ? <source media="(max-width: 768px)" srcSet={elevitoImage(item.mobile)} /> : null}
+                  <img src={elevitoImage(item.file)} alt={item.alt} />
+                </picture>
+                <figcaption>{item.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="el-gradient-callout el-gradient-sunset">
+        <div className="el-gradient-inner">
+          <h3>Think Deeper</h3>
+          <img src={elevitoImage('heart.svg')} alt="Heart icon" />
+        </div>
+      </section>
+
+      <ElevitoSection heading="Visual Design" variant="accent">
+        <p>
+          After multiple iterations and refinements, we finalized a structured layout for the pages. Collaborating closely with developers and content writers, we shaped a narrative that brought the experience to life.
+        </p>
+      </ElevitoSection>
+
+      <section className="el-gradient-callout el-gradient-sunset">
+        <div className="el-gradient-inner">
+          <h3>Reimagine</h3>
+          <img src={elevitoImage('reimagine.svg')} alt="Reimagine icon" />
+        </div>
+      </section>
+
+      <section className="el-media-gallery">
+        <div className="el-container">
+          <div className="el-media-grid">
+            {mobileShowcase.map((item) => (
+              <figure key={item.file} className="el-media-card">
+                <picture>
+                  {item.mobile ? <source media="(max-width: 768px)" srcSet={elevitoImage(item.mobile)} /> : null}
+                  <img src={elevitoImage(item.file)} alt={item.alt} />
+                </picture>
+                <figcaption>{item.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="el-video">
+        <div className="el-container">
+          <div className="el-video-frame">
+            <video autoPlay loop muted playsInline>
+              <source src={elevitoImage('elevito-logo-motion.mp4')} type="video/mp4" />
+            </video>
+            <img src={elevitoImage('elevito-logo-motion-2.gif')} alt="Elevito logo motion" />
+          </div>
+        </div>
+      </section>
+
+      <section className="el-web-gallery">
+        <div className="el-container">
+          <div className="el-web-grid">
+            {webShowcase.map((item) => (
+              <figure key={item.file} className="el-web-card">
+                <img src={elevitoImage(item.file)} alt={item.alt} />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="el-aside-gallery">
+        <div className="el-container">
+          <div className="el-aside-grid">
+            {finalAssets.map((item) => (
+              <figure key={item.file} className="el-aside-card">
+                <picture>
+                  {item.mobile ? <source media="(max-width: 768px)" srcSet={elevitoImage(item.mobile)} /> : null}
+                  <img src={elevitoImage(item.file)} alt={item.alt} />
+                </picture>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ElevitoSection heading="Key Focus Areas" variant="accent">
+        <div className="el-keyfocus-grid">
+          {keyFocus.map((item) => (
+            <div key={item} className="el-keyfocus-item">✔ {item}</div>
+          ))}
+        </div>
+      </ElevitoSection>
+
+      <ElevitoSection heading="Learnings">
+        <p>
+          Elevito happened during my college time and became a powerful learning curve. From curating projects to keeping the momentum alive, the journey taught us perseverance, collaboration, and the value of collective enthusiasm.
+        </p>
+      </ElevitoSection>
+
+      <section className="el-quote el-quote-final">
+        <blockquote>
+          Ideas do not come out fully formed. They only become clear as you work on them. You just have to get started.
+        </blockquote>
+      </section>
+    </div>
+  );
+};
+
+const FilmingEyeCaseStudy = ({ project }: { project: ProjectType }) => {
+  const infoBlocks = [
+    { title: 'Timeframe', content: <>April 2018- May 2018<br />2 Month</> },
+    { title: 'Tools', content: <>Adobe XD, Illustrator, Photoshop, Zeplin,<br />Pen-Paper and lots of Ice-Tea</> },
+    { title: 'Role', content: <>Art direction,<br />Visual Design, UX</> },
+    { title: 'Team', content: <>Dev: Shekhar, Boss: Yash Srivastava,<br />Content Writer: Zainab Siddique, designer- of course me</> }
+  ];
+
+  const researchImages = ['elevito-ideation-1.jpg', 'elevito-ideation-2.jpg'];
+
+  const brandingImages = [
+    { file: 'branding1.jpg' },
+    { file: 'branding2.jpg' },
+    { file: 'branding3.jpg', wide: true },
+    { file: 'branding5.png', wide: true },
+    { file: 'branding6.jpg', wide: true }
+  ];
+
+  const galleryImages = [
+    'gallery-1.jpg',
+    'gallery-2.jpg',
+    'gallery-3.jpg',
+    'gallery-4.jpg',
+    'gallery-5.jpg',
+    'gallery-6.jpg',
+    'gallery-7.jpg',
+    'gallery-8.jpg',
+    'gallery-9.jpg',
+    'gallery-10.jpg',
+    'gallery11.jpg',
+    'gallery-6.jpg'
+  ];
+
+  const initialIterations = ['filmingeye-initial-web-1.jpg', 'filmingeye-initial-web-2.jpg'];
+
+  const finalShowcase = ['filmingeye-web-1.jpg', 'filmingeye-web-2.jpg', 'filmingeye-web-3.jpg', 'filmingeye-web-4.jpg', 'filmingeye-web-5.jpg'];
+
+  const keyFocusItems = [
+    'Research',
+    'Ideation',
+    'Taking Design Meetings',
+    'Collaborating with developer',
+    'Making Post for social Media',
+    'Lots of IceTea',
+    'Exporting Assets',
+    'Wireframe',
+    'Testing with users',
+    'Creating A design System',
+    'Branding',
+    'Identy Design',
+    'Defending UX Decisions',
+    'Pop and un-pop things'
+  ];
+
+  return (
+    <div className="filming-eye-page">
+      <div className="fe-nav">
+        <Link to="/project/9" className="fe-nav-link" aria-label="Previous project">
+          <img src={filmingEyeImage('previous-icon.svg')} alt="Previous project" />
+        </Link>
+        <div className="fe-nav-counter">
+          <span>08</span>
+          <span>/</span>
+          <span>22</span>
+        </div>
+        <Link to="/project/1" className="fe-nav-link" aria-label="Next project">
+          <img src={filmingEyeImage('next-icon.svg')} alt="Next project" />
+        </Link>
+      </div>
+
+      <div className="fe-back-bar">
+        <Link to="/" className="fe-back-link">
+          <ArrowLeft className="fe-back-icon" />
+          Back to Portfolio
+        </Link>
+        <div className="fe-links">
+          {project.liveUrl !== '#' ? (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live Site</a>
+          ) : null}
+          {project.githubUrl && project.githubUrl !== '#' ? (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">Source</a>
+          ) : null}
+        </div>
+      </div>
+
+      <section className="fe-hero fe-container">
+        <div className="fe-meta">
+          <span>Dec 2018</span>
+          <span>filmingeye.com</span>
+          <span>Product Design</span>
+        </div>
+        <h1 className="fe-hero-title">Designing Web Experience for a film production studio</h1>
+        <p className="fe-hero-subtitle">Creating web identity from scratch</p>
+        <div className="fe-hero-image">
+          <picture>
+            <source media="(max-width: 768px)" srcSet={filmingEyeImage('fehero3-mobile.jpg')} />
+            <img src={filmingEyeImage('fehero3.jpg')} alt="Filming Eye laptop mockup" />
+          </picture>
+        </div>
+      </section>
+
+      <section className="fe-info-strip">
+        <div className="fe-container">
+          <div className="fe-info-grid">
+            {infoBlocks.map((block) => (
+              <div key={block.title} className="fe-info-card">
+                <h5>{block.title}</h5>
+                <p>{block.content}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <TextSection heading="Preface" variant="accent">
+        <p>
+          Filming eye is a film production studio based in Lucknow. They do photography, short films, music videos, advertisements shoots. Basically things that can be captured with camera and of course their existing team skills. Filming eye have got some headlines in news in the past about their commendable work and nominations of their videos in different film competitions. The team comprised of talented people who with their camera and skills were able to produce breathtaking works. People knew me already. So they kind of wanted me to work on their website.
+        </p>
+        <p>
+          Basically the brief was clear: design a simple, clean and elegant showcase website. But also an especially recognizable and branded ‘Easy Tiger’ website with key values like boldness and modernity.
+        </p>
+      </TextSection>
+
+      <section className="fe-quote">
+        <blockquote>
+          Brief: design a simple, clean and elegant single page website. But also an especially recognizable and branded ‘Filming Eye’ website with key values like boldness and modernity.
+        </blockquote>
+      </section>
+
+      <TextSection heading="Challenges" variant="accent">
+        <p>
+          1. The first thing that I came around was that there was no existing branding.<br />
+          2. They did have an existing logo but that could not be used on the web. It was raster, big, not cool. No way it was possible to use that on web.<br />
+          3. No copywriter, no information architecture.<br />
+          Designing grid for project section.<br /><br />
+          Previously, Filming Eye had had very little digital presence, so everything had to be created from scratch. Nice for me but it meant a large amount of strategic and graphic work. I had a very small amount of brand assets and communication materials around the products.
+        </p>
+      </TextSection>
+
+      <TextSection heading="Ideation and Research" variant="accent">
+        <p>
+          A lot of things got cleared what we wanted and what we do not. After sticking to things we liked and deleting things we do not need on the website.
+        </p>
+      </TextSection>
+
+      <section className="fe-research-gallery">
+        <div className="fe-container">
+          <div className="fe-research-grid">
+            {researchImages.map((file) => (
+              <div key={file} className="fe-research-card">
+                <img src={filmingEyeImage(file)} alt="Ideation exploration" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <TextSection heading="Branding" variant="accent">
+        <p>
+          From the very beginning of the design process, it was our goal to work on a dark mode website. It contains a lot of red.
+        </p>
+      </TextSection>
+
+      <section className="fe-branding">
+        <div className="fe-container">
+          <div className="fe-branding-grid">
+            {brandingImages.map((item) => (
+              <figure key={item.file} className={item.wide ? 'fe-branding-wide' : ''}>
+                <img src={filmingEyeImage(item.file)} alt="Filming Eye branding exploration" />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <TextSection heading="Photography/Imagery">
+        <p>
+          I worked closely with Filming Eye Team to create and sort photos from photoshoots. Photos that showcase the meticulous detail and design of their work across all photography style to showcase the photos in a way that truly reflects their talents and make wow effect on website visitor.
+        </p>
+      </TextSection>
+
+      <section className="fe-gallery">
+        <div className="fe-container">
+          <div className="fe-gallery-grid">
+            {galleryImages.map((file, index) => (
+              <div key={`${file}-${index}`} className="fe-gallery-item">
+                <img src={filmingEyeImage(file)} alt="Filming Eye gallery" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <TextSection heading="Web Design" variant="accent">
+        <p>Putting all these things into website.</p>
+      </TextSection>
+
+      <TextSection heading="First Iteration" variant="accent">
+        <p>
+          The first iteration was designed by my junior designer. He worked really hard and came up with a great layout and which made almost most of the things we needed in and that we do not needed.
+        </p>
+        <p>
+          Before being given into development there was this huge gap of like 6 months. After this long time when I looked back with my fellow designer Aakash. We did not like it much. A lot of things needed retouch. The work seemed sloppy. So all the things needed retouch. In a way I changed almost everything except the dark theme and colour and content architecture.
+        </p>
+      </TextSection>
+
+      <section className="fe-full-images">
+        <div className="fe-container">
+          {initialIterations.map((file) => (
+            <div key={file} className="fe-full-image">
+              <img src={filmingEyeImage(file)} alt="Filming Eye initial layout" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="fe-full-images">
+        <div className="fe-container">
+          <div className="fe-full-image">
+            <img src={filmingEyeImage('fe-mockup.jpg')} alt="Filming Eye mockup" />
+          </div>
+        </div>
+      </section>
+
+      <TextSection heading="Here we go! Final final design." variant="accent">
+        <p>
+          The first iteration was designed by my junior designer. He worked really hard and came up with a great layout and which made almost most of the things we needed in and that we do not needed.
+        </p>
+        <p>
+          Before being given into development there was this huge gap of like 6 months. After this long time when I looked back with my fellow designer Aakash. We did not like it much. A lot of things needed retouch. The work seemed sloppy. So all the things needed retouch. In a way I changed almost everything except the dark theme and colour and content architecture.
+        </p>
+      </TextSection>
+
+      <section className="fe-web-showcase">
+        <div className="fe-container">
+          <div className="fe-web-grid">
+            {finalShowcase.map((file) => (
+              <div key={file} className="fe-web-item">
+                <img src={filmingEyeImage(file)} alt="Filming Eye final website" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="fe-standalone-text">
+        <div className="fe-container">
+          <p>
+            We started this project with the ambition to create a different experience, something meaningful and timeless. To achieve this, it was important to focus on a strong concept around nature and all it has to offer. The idea of the
+          </p>
+        </div>
+      </section>
+
+      <TextSection heading="Final output" variant="accent">
+        <p>The website is no more online. Here is the video of the website after final deployment.</p>
+      </TextSection>
+
+      <section className="fe-prototype">
+        <div className="fe-prototype-frame">
+          <iframe
+            src="https://player.vimeo.com/video/364763264?title=0&byline=0&portrait=0"
+            allow="autoplay; fullscreen"
+            allowFullScreen
+            title="Filming Eye prototype"
+          />
+        </div>
+      </section>
+
+      <TextSection heading="Technology" variant="accent">
+        <p>
+          There was this one evening, when Shekhar sent me test link for the website. When I visited the website I could not believe myself. I just felt so proud and amazing. The parallax effect, smooth transition, smooth mouse wheel scroll, and fade effect. It was just amazing. To see your design into reality is so satisfying.
+        </p>
+        <p>
+          I was actively collaborated in the development process, did not code any line of code. Though I was able to know how and what language and plugins were used to create such an awesome single page website.
+        </p>
+        <p>
+          The technologies used to make this little magic happen:<br />
+          1. CSS3<br />
+          2. HTML 5<br />
+          3. jQuery<br />
+          4. Larawel (backend)<br />
+          5. AOS.js (For scroll transitions)<br />
+          6. Parallax.js (Image parallax effect)<br />
+          7. easescroll.js (Smooth mouse wheel scrolling)<br />
+          8. Actual Humans
+        </p>
+      </TextSection>
+
+      <TextSection heading="Stuff I did" variant="accent">
+        <div className="fe-keyfocus-grid">
+          {keyFocusItems.map((item) => (
+            <div key={item} className="fe-keyfocus-item">✔ {item}</div>
+          ))}
+        </div>
+      </TextSection>
+
+      <TextSection heading="Learnings">
+        <p>
+          During my work on Filming Eye, it happened many times when I asked for certain things, assets, photographs, on which my further design depends. I really really got feedback very late at time of meltdown. When these things happen, patience is key. Stay patient and trust the process.
+        </p>
+      </TextSection>
+
+      <section className="fe-quote fe-quote-final">
+        <blockquote>Don’t be afraid to show your vulnerability. Be transparent with your team. Trust your Developer.</blockquote>
+      </section>
+    </div>
+  );
+};
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  
-  const project = projectsData.find(p => p.id === Number(id));
+
+  const project = projectsData.find((p) => p.id === Number(id));
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -31,9 +654,16 @@ const ProjectDetail = () => {
     );
   }
 
+  if (project.id === 11) {
+    return <ElevitoCaseStudy project={project} />;
+  }
+
+  if (project.id === 10) {
+    return <FilmingEyeCaseStudy project={project} />;
+  }
+
   return (
     <div className="min-h-screen bg-background">
-      {/* Header Navigation */}
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
           <Button variant="ghost" onClick={() => navigate('/')} className="gap-2">
@@ -57,7 +687,6 @@ const ProjectDetail = () => {
         </div>
       </header>
 
-      {/* Hero Section */}
       <section className="container py-12 md:py-20">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-6">
@@ -81,11 +710,11 @@ const ProjectDetail = () => {
               ))}
             </div>
 
-            {project.attribution && (
+            {project.attribution ? (
               <p className="text-sm text-muted-foreground italic border-l-2 border-primary pl-4">
                 {project.attribution}
               </p>
-            )}
+            ) : null}
           </div>
 
           <div className="relative aspect-video rounded-lg overflow-hidden shadow-2xl border">
@@ -104,12 +733,9 @@ const ProjectDetail = () => {
 
       <Separator />
 
-      {/* Project Details Section */}
       <section className="container py-12 md:py-16">
         <div className="grid gap-8 lg:grid-cols-3">
-          {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
-            {/* Overview */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -121,9 +747,9 @@ const ProjectDetail = () => {
                 <div>
                   <h3 className="font-semibold text-lg mb-2">What It Was</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    This project started as a challenge to address specific business needs in the industry. 
-                    The initial state involved legacy systems with limited scalability, manual processes, 
-                    and fragmented data management. The existing solution was unable to meet the growing 
+                    This project started as a challenge to address specific business needs in the industry.
+                    The initial state involved legacy systems with limited scalability, manual processes,
+                    and fragmented data management. The existing solution was unable to meet the growing
                     demands of modern users and lacked integration capabilities.
                   </p>
                 </div>
@@ -131,16 +757,15 @@ const ProjectDetail = () => {
                 <div>
                   <h3 className="font-semibold text-lg mb-2">What I Built</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    I developed a comprehensive solution leveraging modern technologies and best practices. 
-                    The new system features a microservices architecture, RESTful APIs, cloud-native deployment, 
-                    and enhanced security measures. The solution provides seamless integration, real-time data 
+                    I developed a comprehensive solution leveraging modern technologies and best practices.
+                    The new system features a microservices architecture, RESTful APIs, cloud-native deployment,
+                    and enhanced security measures. The solution provides seamless integration, real-time data
                     processing, and an intuitive user interface that significantly improves the user experience.
                   </p>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Key Features */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -196,7 +821,6 @@ const ProjectDetail = () => {
               </CardContent>
             </Card>
 
-            {/* Technical Implementation */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -208,30 +832,29 @@ const ProjectDetail = () => {
                 <div>
                   <h4 className="font-semibold mb-2">Backend Architecture</h4>
                   <p className="text-muted-foreground text-sm leading-relaxed">
-                    Built with Java/Spring Boot using microservices pattern. Implemented RESTful APIs with 
-                    proper versioning, error handling, and documentation using Swagger/OpenAPI. Used Hibernate 
+                    Built with Java/Spring Boot using microservices pattern. Implemented RESTful APIs with
+                    proper versioning, error handling, and documentation using Swagger/OpenAPI. Used Hibernate
                     for ORM with optimized queries and connection pooling.
                   </p>
                 </div>
                 <div>
                   <h4 className="font-semibold mb-2">Database Design</h4>
                   <p className="text-muted-foreground text-sm leading-relaxed">
-                    Utilized PostgreSQL/MySQL with normalized schema design. Implemented database indexing, 
-                    partitioning, and replication for high availability. Used Redis for caching frequently 
+                    Utilized PostgreSQL/MySQL with normalized schema design. Implemented database indexing,
+                    partitioning, and replication for high availability. Used Redis for caching frequently
                     accessed data.
                   </p>
                 </div>
                 <div>
                   <h4 className="font-semibold mb-2">DevOps & Deployment</h4>
                   <p className="text-muted-foreground text-sm leading-relaxed">
-                    Containerized applications using Docker and orchestrated with Kubernetes. Set up CI/CD 
+                    Containerized applications using Docker and orchestrated with Kubernetes. Set up CI/CD
                     pipelines with Jenkins/GitHub Actions. Implemented monitoring with Prometheus and Grafana.
                   </p>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Challenges & Solutions */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -243,24 +866,24 @@ const ProjectDetail = () => {
                 <div className="border-l-2 border-primary pl-4 space-y-2">
                   <h4 className="font-semibold">Challenge: Legacy System Migration</h4>
                   <p className="text-muted-foreground text-sm">
-                    <span className="font-medium">Solution:</span> Implemented a phased migration approach with 
-                    parallel running systems, comprehensive data validation, and rollback mechanisms to ensure 
+                    <span className="font-medium">Solution:</span> Implemented a phased migration approach with
+                    parallel running systems, comprehensive data validation, and rollback mechanisms to ensure
                     zero downtime during transition.
                   </p>
                 </div>
                 <div className="border-l-2 border-primary pl-4 space-y-2">
                   <h4 className="font-semibold">Challenge: Performance Bottlenecks</h4>
                   <p className="text-muted-foreground text-sm">
-                    <span className="font-medium">Solution:</span> Conducted thorough performance profiling, 
-                    implemented database query optimization, added caching layers, and introduced asynchronous 
+                    <span className="font-medium">Solution:</span> Conducted thorough performance profiling,
+                    implemented database query optimization, added caching layers, and introduced asynchronous
                     processing for heavy operations.
                   </p>
                 </div>
                 <div className="border-l-2 border-primary pl-4 space-y-2">
                   <h4 className="font-semibold">Challenge: Scalability Requirements</h4>
                   <p className="text-muted-foreground text-sm">
-                    <span className="font-medium">Solution:</span> Redesigned architecture to use microservices, 
-                    implemented horizontal scaling with load balancers, and utilized cloud-native services for 
+                    <span className="font-medium">Solution:</span> Redesigned architecture to use microservices,
+                    implemented horizontal scaling with load balancers, and utilized cloud-native services for
                     auto-scaling based on demand.
                   </p>
                 </div>
@@ -268,9 +891,7 @@ const ProjectDetail = () => {
             </Card>
           </div>
 
-          {/* Sidebar */}
           <div className="space-y-6">
-            {/* Project Info */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg">Project Information</CardTitle>
@@ -302,7 +923,6 @@ const ProjectDetail = () => {
               </CardContent>
             </Card>
 
-            {/* Technologies Used */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg">Technologies Used</CardTitle>
@@ -318,7 +938,6 @@ const ProjectDetail = () => {
               </CardContent>
             </Card>
 
-            {/* Quick Links */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg">Quick Links</CardTitle>
@@ -342,16 +961,15 @@ const ProjectDetail = () => {
         </div>
       </section>
 
-      {/* Related Projects */}
       <section className="container py-12 md:py-16 border-t">
         <h2 className="text-3xl font-bold mb-8">More Projects</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {projectsData
-            .filter(p => p.id !== project.id)
+            .filter((p) => p.id !== project.id)
             .slice(0, 3)
             .map((relatedProject) => (
-              <Card 
-                key={relatedProject.id} 
+              <Card
+                key={relatedProject.id}
                 className="group cursor-pointer hover:shadow-lg transition-all duration-300"
                 onClick={() => navigate(`/project/${relatedProject.id}`)}
               >
