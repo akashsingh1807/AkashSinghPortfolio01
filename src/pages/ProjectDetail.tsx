@@ -10,6 +10,7 @@ import { useEffect, type ReactNode } from 'react';
 
 const filmingEyeImage = (file: string) => `/images/filming-eye/${file}`;
 const elevitoImage = (file: string) => `/images/elevito/${file}`;
+const feedingTrendsImage = (file: string) => `/images/feeding-trends/${file}`;
 
 const TextSection = ({ heading, highlight, children, variant }: { heading: string; highlight?: string; children: ReactNode; variant?: 'accent' }) => (
   <section className={`fe-section${variant === 'accent' ? ' fe-section-accent' : ''}`}>
@@ -35,6 +36,365 @@ const ElevitoSection = ({ heading, children, variant }: { heading: string; child
     </div>
   </section>
 );
+
+const FeedingTrendsSection = ({ heading, children, variant }: { heading: string; children: ReactNode; variant?: 'accent' }) => (
+  <section className={`ft-section${variant === 'accent' ? ' ft-section-accent' : ''}`}>
+    <div className="ft-container">
+      <div className="ft-section-header">
+        <h2 className="ft-section-title">{heading}</h2>
+      </div>
+      <div className="ft-section-content">{children}</div>
+    </div>
+  </section>
+);
+
+const FeedingTrendsCaseStudy = ({ project }: { project: ProjectType }) => {
+  const infoBlocks = [
+    { title: 'Timeframe', content: <>December 2017 - August 2018<br />9 Months</> },
+    { title: 'Tools', content: <>Adobe Creative Suite, Sketch,<br />Flinto</> },
+    { title: 'Role', content: <>UI/UX Designer,<br />Graphic Designer</> },
+    { title: 'Team', content: <>Design and Marketing,<br />Feeding Trends</> }
+  ];
+
+  const problems = [
+    'Clear structure and navigation flows',
+    'Compelling visual design',
+    'Great copy and tone of voice',
+    'Thoughtful transitions and animations',
+    'Website performance and speed',
+    'Responsive experience across devices',
+    'Enriched reading journeys',
+    'Mobile-first approach',
+    'Article recommendations',
+    'Distinctive design aesthetics'
+  ];
+
+  const keyFocus = [
+    'Research',
+    'Content strategy alignment',
+    'Responsive UX',
+    'Design workshops',
+    'Iterative prototyping',
+    'Developer collaboration',
+    'Brand identity extensions',
+    'Motion exploration',
+    'Testing with users',
+    'Asset export',
+    'Marketing coordination',
+    'Community storytelling'
+  ];
+
+  const layoutOptions = [
+    { file: 'ft-responsive-mockup.jpg', mobile: 'ft-responsive-mockup-mobile.jpg', caption: 'Responsive layout explorations for web and tablet.', alt: 'Feeding Trends responsive layout mocks' }
+  ];
+
+  const wireframes = [
+    { file: 'ft-web-pages-wireframe.jpg', mobile: 'ft-web-pages-wireframe-mobile.jpg', caption: 'High-fidelity wireframes covering content and landing templates.', alt: 'Feeding Trends web page wireframes' }
+  ];
+
+  const webMockups = [
+    { file: 'ft-web-mokup-1.jpg', alt: 'Feeding Trends homepage mockup' },
+    { file: 'ft-web-mokup-2.jpg', alt: 'Feeding Trends article mockup' }
+  ];
+
+  const mobileScreens = [
+    { file: 'ft-mobile-screen-1.jpg', mobile: 'ft-mobile-screen-1-mobile.jpg', alt: 'Feeding Trends mobile article experience' },
+    { file: 'ft-mobile-screen-2.jpg', mobile: 'ft-mobile-screen-2-mobile.jpg', alt: 'Feeding Trends mobile discovery experience' }
+  ];
+
+  const fullScreen = [
+    { file: 'ft-web-screen.jpg', mobile: 'ft-web-screen-mobile.jpg', alt: 'Feeding Trends full website screen' }
+  ];
+
+  const brandIdentity = [
+    { file: 'ft-brand-identity.jpg', mobile: 'ft-brand-identity-mobile.jpg', alt: 'Feeding Trends brand identity rollout' },
+    { file: 'ft-cup.jpg', mobile: 'ft-cup-mobile.jpg', alt: 'Feeding Trends branded merchandise' },
+    { file: 'ft-design-system.jpg', alt: 'Feeding Trends design system guidelines' },
+    { file: 'ft-happy-people.jpg', alt: 'Feeding Trends community moments' }
+  ];
+
+  return (
+    <div className="feeding-page">
+      <div className="ft-nav">
+        <Link to="/project/11" className="ft-nav-link" aria-label="Previous project">
+          <ArrowLeft className="ft-nav-icon" />
+        </Link>
+        <div className="ft-nav-counter">
+          <span>06</span>
+          <span>/</span>
+          <span>22</span>
+        </div>
+        <Link to="/project/1" className="ft-nav-link" aria-label="Next project">
+          <ArrowLeft className="ft-nav-icon ft-nav-icon-next" />
+        </Link>
+      </div>
+
+      <div className="ft-back-bar">
+        <Link to="/" className="ft-back-link">
+          <ArrowLeft className="ft-back-icon" />
+          Back to Portfolio
+        </Link>
+        <div className="ft-links">
+          {project.liveUrl !== '#' ? (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live Site</a>
+          ) : null}
+          {project.githubUrl && project.githubUrl !== '#' ? (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">Source</a>
+          ) : null}
+        </div>
+      </div>
+
+      <section className="ft-hero ft-container">
+        <div className="ft-meta">
+          <span>December 2017 - August 2018</span>
+          <span>feedingtrends.com</span>
+          <span>Product Design</span>
+        </div>
+        <h1 className="ft-hero-title">Feeding Trends: Stories that make you think and rethink.</h1>
+        <p className="ft-hero-subtitle">Creating a digital experience for budding writers and readers.</p>
+        <div className="ft-hero-image">
+          <img src={feedingTrendsImage('ft-hero-mockup-3.jpg')} alt="Feeding Trends hero mockup" />
+        </div>
+      </section>
+
+      <section className="ft-info-strip">
+        <div className="ft-container">
+          <div className="ft-info-grid">
+            {infoBlocks.map((block) => (
+              <div key={block.title} className="ft-info-card">
+                <h5>{block.title}</h5>
+                <p>{block.content}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <FeedingTrendsSection heading="Preface" variant="accent">
+        <p>
+          Feeding Trends is an online media company shaping interactive journalism for emerging writers and readers. The team curates
+          global stories that matter, striving to keep audiences engaged through thoughtful imagination, creation, and presentation.
+        </p>
+        <p>
+          Their goal is to make conversations about culture, travel, and people happen everywhere—night outs, road trips, family gatherings—
+          all through{' '}
+          <a href="https://feedingtrends.com/" target="_blank" rel="noopener noreferrer" className="ft-inline-link">
+            feedingtrends.com
+          </a>
+          .
+        </p>
+      </FeedingTrendsSection>
+
+      <FeedingTrendsSection heading="From Humble Beginnings" variant="accent">
+        <p>
+          In 2017, seniors Yash Srivastava and Zainab Siddique invited me to refresh the Feeding Trends identity. What began with a logo
+          exploration quickly evolved into a broader collaboration as we built a digital home for long-form stories.
+        </p>
+        <p>
+          Balancing college schedules with sprints at the Feeding Trends office meant late nights, rapid iterations, and learning how to
+          scale a side project into a growing media brand.
+        </p>
+      </FeedingTrendsSection>
+
+      <section className="ft-quote">
+        <blockquote>
+          Bunking classes to ship new experiences while juggling academics was the beginning of something great.
+        </blockquote>
+      </section>
+
+      <section className="ft-media-block">
+        <div className="ft-container">
+          <figure className="ft-image-card">
+            <img src={feedingTrendsImage('ft-team-blue-3.jpg')} alt="Feeding Trends team in 2017" />
+            <figcaption>Feeding Trends team, 2017</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <FeedingTrendsSection heading="Project Brief" variant="accent">
+        <p>
+          The first version of the website had traction but surfaced friction: performance issues, readability gaps, and limited
+          storytelling flexibility. Redesigning from scratch meant defining objectives with the development team and aligning design
+          decisions with marketing strategy.
+        </p>
+      </FeedingTrendsSection>
+
+      <FeedingTrendsSection heading="Problems to Solve" variant="accent">
+        <ul className="ft-list">
+          {problems.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </FeedingTrendsSection>
+
+      <FeedingTrendsSection heading="Research and Ideation" variant="accent">
+        <p>
+          We ran collaborative workshops to prioritise content structure, performance considerations, and interaction patterns. Mind maps
+          and wireframes helped the cross-functional team align on what the MVP needed to deliver.
+        </p>
+      </FeedingTrendsSection>
+
+      <section className="ft-media-block">
+        <div className="ft-container">
+          <figure className="ft-image-card">
+            <img src={feedingTrendsImage('ft-mindmap.jpg')} alt="Feeding Trends mind map" />
+            <figcaption>Mind mapping the core journeys and content hierarchy.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="ft-quote">
+        <blockquote>
+          Making the mind map brought hidden clusters and relationships into focus, showing us where readers needed guidance.
+        </blockquote>
+      </section>
+
+      <FeedingTrendsSection heading="Design Approach">
+        <p>
+          Content pages were the first priority, since most traffic arrived through shared article links. Competitive analysis and heuristic
+          evaluations informed typographic scales, contrast ratios, and reading comfort.
+        </p>
+      </FeedingTrendsSection>
+
+      <section className="ft-media-block">
+        <div className="ft-container">
+          <figure className="ft-image-card">
+            <img src={feedingTrendsImage('ft-responsive-p.gif')} alt="Feeding Trends responsive prototype" />
+          </figure>
+        </div>
+      </section>
+
+      <FeedingTrendsSection heading="Layout Options">
+        <p>
+          Multiple responsive layouts were tested with writers, editors, and developers to balance storytelling with technical feasibility.
+          Iterations focused on showcasing imagery, surfacing related reads, and keeping navigation intuitive across breakpoints.
+        </p>
+      </FeedingTrendsSection>
+
+      <section className="ft-media-gallery">
+        <div className="ft-container">
+          <div className="ft-media-grid">
+            {layoutOptions.map((item) => (
+              <figure key={item.file} className="ft-media-card">
+                <picture>
+                  {item.mobile ? <source media="(max-width: 768px)" srcSet={feedingTrendsImage(item.mobile)} /> : null}
+                  <img src={feedingTrendsImage(item.file)} alt={item.alt} />
+                </picture>
+                {item.caption ? <figcaption>{item.caption}</figcaption> : null}
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <FeedingTrendsSection heading="Visual Design" variant="accent">
+        <p>
+          With priorities aligned, high-fidelity mockups took shape—optimising readability, injecting brand personality, and choreographing
+          content blocks for momentum. Prototypes in Adobe XD helped validate flows before handoff.
+        </p>
+      </FeedingTrendsSection>
+
+      <section className="ft-media-gallery">
+        <div className="ft-container">
+          <div className="ft-media-grid">
+            {wireframes.map((item) => (
+              <figure key={item.file} className="ft-media-card">
+                <picture>
+                  {item.mobile ? <source media="(max-width: 768px)" srcSet={feedingTrendsImage(item.mobile)} /> : null}
+                  <img src={feedingTrendsImage(item.file)} alt={item.alt} />
+                </picture>
+                {item.caption ? <figcaption>{item.caption}</figcaption> : null}
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="ft-media-gallery">
+        <div className="ft-container">
+          <div className="ft-media-grid">
+            {webMockups.map((item) => (
+              <figure key={item.file} className="ft-media-card">
+                <img src={feedingTrendsImage(item.file)} alt={item.alt} />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="ft-media-gallery">
+        <div className="ft-container">
+          <div className="ft-media-grid">
+            {mobileScreens.map((item) => (
+              <figure key={item.file} className="ft-media-card">
+                <picture>
+                  {item.mobile ? <source media="(max-width: 768px)" srcSet={feedingTrendsImage(item.mobile)} /> : null}
+                  <img src={feedingTrendsImage(item.file)} alt={item.alt} />
+                </picture>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="ft-media-block">
+        <div className="ft-container">
+          {fullScreen.map((item) => (
+            <figure key={item.file} className="ft-image-card">
+              <picture>
+                {item.mobile ? <source media="(max-width: 768px)" srcSet={feedingTrendsImage(item.mobile)} /> : null}
+                <img src={feedingTrendsImage(item.file)} alt={item.alt} />
+              </picture>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <FeedingTrendsSection heading="Brand Identity" variant="accent">
+        <p>
+          Beyond the product experience, the brand system scaled into print, merchandise, and marketing collateral. Templates, guidelines,
+          and asset kits ensured consistency as the team grew.
+        </p>
+      </FeedingTrendsSection>
+
+      <section className="ft-media-gallery">
+        <div className="ft-container">
+          <div className="ft-media-grid">
+            {brandIdentity.map((item) => (
+              <figure key={item.file} className="ft-media-card">
+                <picture>
+                  {item.mobile ? <source media="(max-width: 768px)" srcSet={feedingTrendsImage(item.mobile)} /> : null}
+                  <img src={feedingTrendsImage(item.file)} alt={item.alt} />
+                </picture>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <FeedingTrendsSection heading="Key Focus Areas" variant="accent">
+        <div className="ft-keyfocus-grid">
+          {keyFocus.map((item) => (
+            <div key={item} className="ft-keyfocus-item">✔ {item}</div>
+          ))}
+        </div>
+      </FeedingTrendsSection>
+
+      <FeedingTrendsSection heading="Learnings">
+        <p>
+          The redesign showed how iterative collaboration can elevate storytelling platforms. Performance improved, content consumption
+          grew, and the cross-functional rhythm between design, marketing, and engineering became a blueprint for future releases.
+        </p>
+      </FeedingTrendsSection>
+
+      <section className="ft-quote ft-quote-final">
+        <blockquote>
+          It is the people who make everything worthwhile—the collective energy kept the momentum alive long after launch.
+        </blockquote>
+      </section>
+    </div>
+  );
+};
 
 const ElevitoCaseStudy = ({ project }: { project: ProjectType }) => {
   const infoBlocks = [
@@ -652,6 +1012,10 @@ const ProjectDetail = () => {
         </div>
       </div>
     );
+  }
+
+  if (project.id === 12) {
+    return <FeedingTrendsCaseStudy project={project} />;
   }
 
   if (project.id === 11) {

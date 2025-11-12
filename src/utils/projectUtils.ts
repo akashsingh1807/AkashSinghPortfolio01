@@ -143,6 +143,17 @@ export const projectsData: ProjectType[] = [
     liveUrl: '#',
     githubUrl: '#',
     attribution: "Case study adapted from Saurabh Rai's portfolio",
+  },
+  {
+    id: 12,
+    title: 'Feeding Trends',
+    description:
+      'A responsive storytelling platform redesign for Feeding Trends, focused on immersive reading experiences, optimized UX flows, and a refreshed brand system.',
+    image: 'images/feeding-trends/ft-hero-mockup-3.jpg',
+    tags: ['Product Design', 'UX', 'Branding', 'Responsive Web', 'Content Strategy'],
+    liveUrl: 'https://feedingtrends.com/',
+    githubUrl: '#',
+    attribution: "Case study adapted from Saurabh Rai's portfolio",
   }
 ];
 
