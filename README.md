@@ -110,7 +110,7 @@ I'm always interested in discussing:
 
 ### 📧 **Get In Touch**
 - **Email**: Use the contact form on my portfolio
-- **LinkedIn**: Connect with me for professional networking
+- **LinkedIn**: [Connect with me](https://www.linkedin.com/in/itsmeakashsingh/) for professional networking
 - **GitHub**: Check out my code and contributions
 - **Portfolio Chat**: Use my AI assistant for quick questions
 

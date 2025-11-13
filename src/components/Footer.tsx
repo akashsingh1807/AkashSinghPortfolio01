@@ -16,7 +16,7 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4">
               <a
-                href="https://github.com"
+                href="https://github.com/akashsingh3030"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
