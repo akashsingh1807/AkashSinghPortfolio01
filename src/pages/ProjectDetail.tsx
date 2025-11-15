@@ -1,5 +1,5 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Github, ExternalLink, Calendar, Users, Target, CheckCircle2, Code2, Lightbulb } from 'lucide-react';
+import { ArrowLeft, Github, ExternalLink, Calendar, Users, Target, CheckCircle2, Code2, Lightbulb, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -51,8 +51,8 @@ const FeedingTrendsSection = ({ heading, children, variant }: { heading: string;
 const FeedingTrendsCaseStudy = ({ project }: { project: ProjectType }) => {
   const infoBlocks = [
     { title: 'Timeframe', content: <>December 2017 - August 2018<br />9 Months</> },
-    { title: 'Tools', content: <>Adobe Creative Suite, Sketch,<br />Flinto</> },
-    { title: 'Role', content: <>UI/UX Designer,<br />Graphic Designer</> },
+    { title: 'Tools', content: <>JavaScript, HTML, CSS,<br />Angular, Illustrator</> },
+    { title: 'Role', content: <>Frontend Backend Software Engineer,<br />Focused Everywhere Not Graphic Design</> },
     { title: 'Team', content: <>Design and Marketing,<br />Feeding Trends</> }
   ];
 
@@ -116,13 +116,13 @@ const FeedingTrendsCaseStudy = ({ project }: { project: ProjectType }) => {
   return (
     <div className="feeding-page">
       <div className="ft-nav">
-        <Link to="/project/11" className="ft-nav-link" aria-label="Previous project">
+        <Link to="/project/10" className="ft-nav-link" aria-label="Previous project">
           <ArrowLeft className="ft-nav-icon" />
         </Link>
         <div className="ft-nav-counter">
-          <span>06</span>
+          <span>11</span>
           <span>/</span>
-          <span>22</span>
+          <span>11</span>
         </div>
         <Link to="/project/1" className="ft-nav-link" aria-label="Next project">
           <ArrowLeft className="ft-nav-icon ft-nav-icon-next" />
@@ -399,8 +399,8 @@ const FeedingTrendsCaseStudy = ({ project }: { project: ProjectType }) => {
 const ElevitoCaseStudy = ({ project }: { project: ProjectType }) => {
   const infoBlocks = [
     { title: 'Timeframe', content: <>October 2018 - March 2019<br />5 Month</> },
-    { title: 'Tools', content: <>Adobe Creative Suite, Zeplin,<br />Pen-Paper and lots of Ice-Tea</> },
-    { title: 'Role', content: <>Art direction, Research,<br />Content Strategy, UX, Order Pizza</> },
+    { title: 'Tools', content: <>JavaScript, HTML, CSS, Angular,<br />React, Node.js, Illustrator</> },
+    { title: 'Role', content: <>Frontend Backend Software Engineer,<br />Full Stack Development, Order Pizza</> },
     { title: 'Team', content: <>Shekhar, Govind, Fahad, Abhishek,<br />Saurabh, Yash, Zainab and Me</> }
   ];
 
@@ -450,15 +450,15 @@ const ElevitoCaseStudy = ({ project }: { project: ProjectType }) => {
   return (
     <div className="elevito-page">
       <div className="el-nav">
-        <Link to="/project/10" className="el-nav-link" aria-label="Previous project">
+        <Link to="/project/9" className="el-nav-link" aria-label="Previous project">
           <img src={elevitoImage('img-arrow.svg')} alt="Previous project" className="el-nav-arrow el-nav-arrow-prev" />
         </Link>
         <div className="el-nav-counter">
-          <span>05</span>
+          <span>10</span>
           <span>/</span>
-          <span>22</span>
+          <span>11</span>
         </div>
-        <Link to="/project/1" className="el-nav-link" aria-label="Next project">
+        <Link to="/project/11" className="el-nav-link" aria-label="Next project">
           <img src={elevitoImage('img-arrow.svg')} alt="Next project" className="el-nav-arrow" />
         </Link>
       </div>
@@ -684,9 +684,9 @@ const ElevitoCaseStudy = ({ project }: { project: ProjectType }) => {
 const FilmingEyeCaseStudy = ({ project }: { project: ProjectType }) => {
   const infoBlocks = [
     { title: 'Timeframe', content: <>April 2018- May 2018<br />2 Month</> },
-    { title: 'Tools', content: <>Adobe XD, Illustrator, Photoshop, Zeplin,<br />Pen-Paper and lots of Ice-Tea</> },
-    { title: 'Role', content: <>Art direction,<br />Visual Design, UX</> },
-    { title: 'Team', content: <>Dev: Shekhar, Boss: Yash Srivastava,<br />Content Writer: Zainab Siddique, designer- of course me</> }
+    { title: 'Tools', content: <>JavaScript, HTML, CSS, Angular,<br />Illustrator, React, Node.js</> },
+    { title: 'Role', content: <>Frontend Backend Software Engineer,<br />Full Stack Development</> },
+    { title: 'Team', content: <>Dev: Shekhar, Boss: Yash Srivastava,<br />Content Writer: Zainab Siddique, engineer- of course me</> }
   ];
 
   const researchImages = ['elevito-ideation-1.jpg', 'elevito-ideation-2.jpg'];
@@ -738,15 +738,15 @@ const FilmingEyeCaseStudy = ({ project }: { project: ProjectType }) => {
   return (
     <div className="filming-eye-page">
       <div className="fe-nav">
-        <Link to="/project/9" className="fe-nav-link" aria-label="Previous project">
+        <Link to="/project/8" className="fe-nav-link" aria-label="Previous project">
           <img src={filmingEyeImage('previous-icon.svg')} alt="Previous project" />
         </Link>
         <div className="fe-nav-counter">
-          <span>08</span>
+          <span>09</span>
           <span>/</span>
-          <span>22</span>
+          <span>11</span>
         </div>
-        <Link to="/project/1" className="fe-nav-link" aria-label="Next project">
+        <Link to="/project/10" className="fe-nav-link" aria-label="Next project">
           <img src={filmingEyeImage('next-icon.svg')} alt="Next project" />
         </Link>
       </div>
@@ -996,6 +996,10 @@ const ProjectDetail = () => {
 
   const project = projectsData.find((p) => p.id === Number(id));
 
+  const currentIndex = projectsData.findIndex((p) => p.id === Number(id));
+  const prevProject = currentIndex > 0 ? projectsData[currentIndex - 1] : projectsData[projectsData.length - 1];
+  const nextProject = currentIndex < projectsData.length - 1 ? projectsData[currentIndex + 1] : projectsData[0];
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -1014,26 +1018,53 @@ const ProjectDetail = () => {
     );
   }
 
-  if (project.id === 12) {
+  if (project.id === 11) {
     return <FeedingTrendsCaseStudy project={project} />;
   }
 
-  if (project.id === 11) {
+  if (project.id === 10) {
     return <ElevitoCaseStudy project={project} />;
   }
 
-  if (project.id === 10) {
+  if (project.id === 9) {
     return <FilmingEyeCaseStudy project={project} />;
   }
 
   return (
     <div className="min-h-screen bg-background">
+      <div className="flex justify-between items-center py-4 px-6 border-b bg-background/95 backdrop-blur">
+        <Link to={`/project/${prevProject.id}`} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Previous project">
+          <ChevronLeft className="h-5 w-5" />
+          <span className="hidden sm:inline">Previous</span>
+        </Link>
+        <div className="text-sm font-medium">
+          <span>{currentIndex + 1}</span>
+          <span className="text-muted-foreground"> / </span>
+          <span>{projectsData.length}</span>
+        </div>
+        <Link to={`/project/${nextProject.id}`} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Next project">
+          <span className="hidden sm:inline">Next</span>
+          <ChevronRight className="h-5 w-5" />
+        </Link>
+      </div>
+
+      <div className="flex justify-between items-center py-3 px-6 bg-muted/30">
+        <Link to="/" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+          <ArrowLeft className="h-4 w-4" />
+          Back to Portfolio
+        </Link>
+        <div className="flex gap-4">
+          {project.liveUrl !== '#' ? (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline">Live Site</a>
+          ) : null}
+          {project.githubUrl && project.githubUrl !== '#' ? (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline">Source</a>
+          ) : null}
+        </div>
+      </div>
+
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-16 items-center justify-between">
-          <Button variant="ghost" onClick={() => navigate('/')} className="gap-2">
-            <ArrowLeft className="h-4 w-4" />
-            Back to Portfolio
-          </Button>
+        <div className="container flex h-16 items-center justify-end">
           <div className="flex gap-2">
             <Button variant="outline" size="sm" asChild>
               <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
@@ -1055,9 +1086,6 @@ const ProjectDetail = () => {
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-6">
             <div>
-              <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors mb-4 inline-block">
-                ← Back to Projects
-              </Link>
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
                 {project.title}
               </h1>

@@ -40,7 +40,10 @@ const Hero = () => {
           </p>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tighter">
-            <span className="gradient-text">Akash Singh</span>
+            <span className="gradient-text">
+              <span className="inline-block animate-rotate-once">A</span>
+              <span>kash Singh</span>
+            </span>
           </h1>
 
           <h2 className="text-xl md:text-2xl lg:text-3xl xl:text-4xl font-medium">

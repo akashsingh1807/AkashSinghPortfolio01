@@ -1782,4 +1782,21 @@
   .fe-keyfocus-item {
     font-size: 0.95rem;
   }
+
+  .animate-rotate-once {
+    animation: rotateOnce 1s ease-in-out;
+  }
+
+  .animate-rotate-once:hover {
+    animation: rotateOnce 0.5s ease-in-out;
+  }
+
+  @keyframes rotateOnce {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
 }
