@@ -122,7 +122,7 @@ const FeedingTrendsCaseStudy = ({ project }: { project: ProjectType }) => {
         <div className="ft-nav-counter">
           <span>11</span>
           <span>/</span>
-          <span>11</span>
+          <span>12</span>
         </div>
         <Link to="/project/1" className="ft-nav-link" aria-label="Next project">
           <ArrowLeft className="ft-nav-icon ft-nav-icon-next" />
@@ -456,7 +456,7 @@ const ElevitoCaseStudy = ({ project }: { project: ProjectType }) => {
         <div className="el-nav-counter">
           <span>10</span>
           <span>/</span>
-          <span>11</span>
+          <span>12</span>
         </div>
         <Link to="/project/11" className="el-nav-link" aria-label="Next project">
           <img src={elevitoImage('img-arrow.svg')} alt="Next project" className="el-nav-arrow" />
@@ -744,7 +744,7 @@ const FilmingEyeCaseStudy = ({ project }: { project: ProjectType }) => {
         <div className="fe-nav-counter">
           <span>09</span>
           <span>/</span>
-          <span>11</span>
+          <span>12</span>
         </div>
         <Link to="/project/10" className="fe-nav-link" aria-label="Next project">
           <img src={filmingEyeImage('next-icon.svg')} alt="Next project" />

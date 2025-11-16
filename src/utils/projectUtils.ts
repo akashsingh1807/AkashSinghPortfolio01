@@ -136,6 +136,16 @@ export const projectsData: ProjectType[] = [
     tags: ['Full Stack Development', 'Frontend', 'Backend', 'React', 'Node.js', 'JavaScript', 'HTML', 'CSS', 'Angular', 'Illustrator'],
     liveUrl: 'https://feedingtrends.com/',
     githubUrl: '#',
+  },
+  {
+    id: 12,
+    title: 'Java Authentication Tutorial',
+    description:
+      'An interactive tutorial demonstrating Java authentication mechanisms including JWT, OAuth2, Spring Security, and basic authentication patterns. Learn to implement secure user authentication and authorization in Java applications.',
+    image: 'https://images.pexels.com/photos/1108101/pexels-photo-1108101.jpeg',
+    tags: ['Java', 'Spring Security', 'JWT', 'OAuth2', 'Authentication', 'Tutorial', 'Spring Boot', 'Security'],
+    liveUrl: '#',
+    githubUrl: '#',
   }
 ];
 
