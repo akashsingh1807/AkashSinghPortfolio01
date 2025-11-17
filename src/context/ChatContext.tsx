@@ -4,8 +4,7 @@
  */
 
 import React, { createContext, useContext, useState, useCallback } from 'react';
-import { generateText } from 'ai';
-import { openai } from '@ai-sdk/openai';
+import { GoogleGenerativeAI } from '@google/generative-ai';
 import { ChatMessage, ChatContext as ChatContextType } from '@/types/chat';
 import {
   generateResponse,
@@ -47,137 +46,50 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
   }, []);
 
   /**
-   * Generates AI response using AI21 Studio with multiple fallbacks
+   * Generates AI response using Google Gemini
    */
   const generateAIResponse = async (userMessage: string, conversationHistory: ChatMessage[]): Promise<string> => {
-    try {
-      // Try AI21 Studio first (Primary)
-      return await generateAI21Response(userMessage, conversationHistory);
-    } catch (error) {
-      console.error('AI21 Studio error:', error);
+    const geminiApiKey = import.meta.env.VITE_GOOGLE_API_KEY || process.env.GOOGLE_API_KEY;
 
-      // Fallback to OpenAI if available
-      try {
-        return await generateOpenAIResponse(userMessage, conversationHistory);
-      } catch (openaiError) {
-        console.error('OpenAI fallback failed:', openaiError);
-
-        // Final fallback to OpenRouter
-        try {
-          return await generateOpenRouterResponse(userMessage, conversationHistory);
-        } catch (fallbackError) {
-          console.error('All AI providers failed:', fallbackError);
-          throw new Error('Failed to generate AI response');
-        }
-      }
+    if (!geminiApiKey) {
+      throw new Error('Google API key not configured');
     }
-  };
 
-  /**
-   * Primary AI response using AI21 Studio Jamba model
-   */
-  const generateAI21Response = async (userMessage: string, conversationHistory: ChatMessage[]): Promise<string> => {
-    const ai21ApiKey = import.meta.env.VITE_AI21_API_KEY || process.env.AI21_API_KEY;
-
-    if (!ai21ApiKey) {
-      throw new Error('AI21 API key not configured');
-    }
+    const genAI = new GoogleGenerativeAI(geminiApiKey);
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
     const systemPrompt = createSystemPrompt();
     const formattedMessages = formatMessagesForAI(conversationHistory);
 
-    const response = await fetch('https://api.ai21.com/studio/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${ai21ApiKey}`
+    // Convert conversation history to Gemini format, starting with system prompt
+    const history = [
+      {
+        role: 'user',
+        parts: [{ text: systemPrompt }]
       },
-      body: JSON.stringify({
-        model: 'jamba-mini',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          ...formattedMessages,
-          { role: 'user', content: userMessage }
-        ],
-        max_tokens: 150,
-        temperature: 0.7
-      })
-    });
-
-    if (!response.ok) {
-      throw new Error('AI21 Studio API request failed');
-    }
-
-    const data = await response.json();
-    return data.choices[0]?.message?.content || 'I apologize, but I cannot generate a response right now.';
-  };
-
-  /**
-   * Fallback AI response using OpenAI via Vercel AI SDK
-   */
-  const generateOpenAIResponse = async (userMessage: string, conversationHistory: ChatMessage[]): Promise<string> => {
-    const openaiApiKey = import.meta.env.VITE_OPENAI_API_KEY || process.env.OPENAI_API_KEY;
-
-    if (!openaiApiKey || openaiApiKey === 'your_openai_api_key_here') {
-      throw new Error('OpenAI API key not configured');
-    }
-
-    const systemPrompt = createSystemPrompt();
-    const formattedMessages = formatMessagesForAI(conversationHistory);
-
-    const { text } = await generateText({
-      model: openai('gpt-3.5-turbo'),
-      system: systemPrompt,
-      messages: [
-        ...formattedMessages,
-        { role: 'user' as const, content: userMessage }
-      ],
-      maxTokens: 150,
-      temperature: 0.7,
-    });
-
-    return text;
-  };
-
-  /**
-   * Fallback AI response using OpenRouter API
-   */
-  const generateOpenRouterResponse = async (userMessage: string, conversationHistory: ChatMessage[]): Promise<string> => {
-    const openrouterApiKey = import.meta.env.VITE_OPENROUTER_API_KEY || process.env.OPENROUTER_API_KEY;
-
-    if (!openrouterApiKey) {
-      throw new Error('No AI API keys configured');
-    }
-
-    const systemPrompt = createSystemPrompt();
-    const formattedMessages = formatMessagesForAI(conversationHistory);
-
-    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${openrouterApiKey}`,
-        'HTTP-Referer': window.location.origin,
-        'X-Title': 'Akash Singh Portfolio'
+      {
+        role: 'model',
+        parts: [{ text: 'I understand my role and will follow these guidelines.' }]
       },
-      body: JSON.stringify({
-        model: 'openai/gpt-3.5-turbo',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          ...formattedMessages,
-          { role: 'user', content: userMessage }
-        ],
-        max_tokens: 150,
-        temperature: 0.7
-      })
+      ...formattedMessages.map(msg => ({
+        role: msg.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: msg.content }]
+      }))
+    ];
+
+    const chat = model.startChat({
+      history: history,
+      generationConfig: {
+        maxOutputTokens: 150,
+        temperature: 0.7,
+      },
     });
 
-    if (!response.ok) {
-      throw new Error('OpenRouter API request failed');
-    }
+    const result = await chat.sendMessage(userMessage);
+    const response = await result.response;
+    const text = response.text();
 
-    const data = await response.json();
-    return data.choices[0]?.message?.content || 'I apologize, but I cannot generate a response right now.';
+    return text || 'I apologize, but I cannot generate a response right now.';
   };
 
   /**
@@ -207,7 +119,7 @@ export const ChatProvider: React.FC<ChatProviderProps> = ({ children }) => {
 
       // Determine whether to use AI or rule-based response
       if (shouldUseAI(sanitizedContent)) {
-        // Use AI for complex queries
+        // Use Gemini AI for complex queries
         const aiResponse = await generateAIResponse(sanitizedContent, messages);
         responseData = {
           content: aiResponse,

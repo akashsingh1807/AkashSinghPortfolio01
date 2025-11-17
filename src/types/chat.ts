@@ -73,25 +73,49 @@ export const MAIN_MENU_OPTIONS: QuickReplyButton[] = [
   }
 ];
 
-// Project links
+// Project links - Updated with correct URLs from actual projects
 export const PROJECT_LINKS: ChatLink[] = [
   {
-    title: 'E-Commerce Platform',
-    url: 'https://github.com/akashsingh01',
-    description: 'Full-stack e-commerce solution with Spring Boot and React',
-    type: 'github'
-  },
-  {
-    title: 'Microservices Architecture',
-    url: 'https://github.com/akashsingh01',
-    description: 'Scalable microservices with Docker and Kubernetes',
-    type: 'github'
-  },
-  {
-    title: 'Portfolio Website',
-    url: 'https://akashcodes.vercel.app',
-    description: 'This responsive portfolio with AI chatbot',
+    title: 'NextGen Healthcare Portal',
+    url: 'https://www.nextgen.com/',
+    description: 'Healthcare solutions with Java, Spring Boot, and Microservices - Senior Software Engineer role',
     type: 'demo'
+  },
+  {
+    title: 'Network Automation - OpenText',
+    url: 'https://www.opentext.com/products/network-automation',
+    description: 'Network device automation and compliance platform - Senior Software Engineer',
+    type: 'demo'
+  },
+  {
+    title: 'Frontier - Singapore Government Business Licensing',
+    url: 'https://licence1.business.gov.sg/feportal/web/frontier/home',
+    description: 'One-stop Business Licensing platform for Singapore Government',
+    type: 'demo'
+  },
+  {
+    title: 'NLDB Query - Natural Language Database Tool',
+    url: '#',
+    description: 'Advanced AI-powered database interaction platform with AWS Bedrock and Llama LLM - Query Oracle, MySQL, and RDBMS in natural language',
+    type: 'demo'
+  },
+  {
+    title: 'Filming Eye Studio',
+    url: 'https://filmingeye.com/',
+    description: 'Cinematic web application for film production studio - Full Stack Development',
+    type: 'demo'
+  },
+  {
+    title: 'Feeding Trends',
+    url: 'https://feedingtrends.com/',
+    description: 'Responsive storytelling platform redevelopment - Full Stack Development',
+    type: 'demo'
+  },
+  {
+    title: 'GitHub Repository',
+    url: 'https://github.com/Akashsingh01',
+    description: 'View all projects and code repositories on GitHub',
+    type: 'github'
   }
 ];
 
@@ -125,8 +149,24 @@ export const CHAT_INTENTS: ChatIntent[] = [
   {
     name: 'projects',
     patterns: ['projects', 'work', 'portfolio', 'github', 'demos', 'what have you built'],
-    response: 'Here are some of Akash\'s featured projects. Each showcases different aspects of his full-stack development expertise:',
-    links: PROJECT_LINKS
+    response: '🚀 **Akash\'s Featured Projects**\n\nHere are some of his most impressive works spanning healthcare, enterprise systems, and creative web applications. Each project demonstrates different aspects of his full-stack development expertise:',
+    links: PROJECT_LINKS,
+    buttons: [
+      {
+        id: 'view_all_projects',
+        label: '📂 View All Projects',
+        value: 'view_all_projects',
+        action: 'link',
+        url: '#projects'
+      },
+      {
+        id: 'github_profile',
+        label: '💻 GitHub Profile',
+        value: 'github_profile',
+        action: 'link',
+        url: 'https://github.com/Akashsingh01'
+      }
+    ]
   },
   {
     name: 'skills',
@@ -150,8 +190,8 @@ export const CHAT_INTENTS: ChatIntent[] = [
   },
   {
     name: 'contact',
-    patterns: ['contact', 'email', 'hire', 'reach out', 'get in touch'],
-    response: 'You can reach Akash through multiple channels:\n\n📧 **Email**: Engg.akashsingh@gmail.com\n💼 **LinkedIn**: Connect with Akash Singh\n📱 **Phone**: Available upon request\n\nFor project inquiries, feel free to email directly with your requirements!',
+    patterns: ['contact', 'email', 'hire', 'reach out', 'get in touch', 'phone', 'mobile', 'linkedin'],
+    response: 'You can reach Akash through multiple channels:\n\n📧 **Email**: Engg.akashsingh@gmail.com\n💼 **LinkedIn**: https://www.linkedin.com/in/itsmeakashsingh/\n📱 **Phone**: +91 8948479209\n\nFor project inquiries, feel free to email directly or connect on LinkedIn!',
     buttons: [
       {
         id: 'email',
@@ -165,7 +205,14 @@ export const CHAT_INTENTS: ChatIntent[] = [
         label: '💼 LinkedIn Profile',
         value: 'linkedin_contact',
         action: 'link',
-        url: 'https://linkedin.com/in/akashsingh'
+        url: 'https://www.linkedin.com/in/itsmeakashsingh/'
+      },
+      {
+        id: 'call',
+        label: '📞 Call Now',
+        value: 'call_contact',
+        action: 'link',
+        url: 'tel:+918948479209'
       }
     ]
   },

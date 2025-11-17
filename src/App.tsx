@@ -19,7 +19,7 @@ import { logger } from "./utils/logger";
 
 // Lazy load pages for better performance
 const Index = React.lazy(() => import("./pages/Index"));
-const ProjectDetail = React.lazy(() => import("./pages/ProjectDetail"));
+// const ProjectDetail = React.lazy(() => import("./pages/ProjectDetail")); // Temporarily disabled
 const NotFound = React.lazy(() => import("./pages/NotFound"));
 
 
@@ -77,7 +77,7 @@ function App(): JSX.Element {
                 <Suspense fallback={<SuspenseFallback message="Loading page..." />}>
                   <Routes>
                     <Route path="/" element={<Index />} />
-                    <Route path="/project/:id" element={<ProjectDetail />} />
+                    {/* <Route path="/project/:id" element={<ProjectDetail />} /> */} {/* Temporarily disabled */}
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </Suspense>

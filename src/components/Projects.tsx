@@ -4,10 +4,10 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { projectsData, fallbackImage } from '@/utils/projectUtils';
-import { useNavigate } from 'react-router-dom';
+// import { useNavigate } from 'react-router-dom'; // Temporarily disabled
 
 const Projects = () => {
-  const navigate = useNavigate();
+  // const navigate = useNavigate(); // Temporarily disabled
 
   return (
       <section id="projects" className="section bg-muted/10 overflow-hidden">
@@ -33,9 +33,8 @@ const Projects = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {projectsData.map((project) => (
                 <div key={project.id} className="group">
-                  <Card 
-                    className="bg-transparent backdrop-blur-sm border-border/30 hover:border-border hover:shadow-lg overflow-hidden transition-all duration-300 flex flex-col h-full relative cursor-pointer"
-                    onClick={() => navigate(`/project/${project.id}`)}
+                  <Card
+                    className="bg-transparent backdrop-blur-sm border-border/30 hover:border-border hover:shadow-lg overflow-hidden transition-all duration-300 flex flex-col h-full relative"
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
