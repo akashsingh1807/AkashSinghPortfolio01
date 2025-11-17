@@ -1033,19 +1033,27 @@ const ProjectDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <div className="flex justify-between items-center py-4 px-6 border-b bg-background/95 backdrop-blur">
-        <Link to={`/project/${prevProject.id}`} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Previous project">
-          <ChevronLeft className="h-5 w-5" />
-          <span className="hidden sm:inline">Previous</span>
-        </Link>
+        {prevProject ? (
+          <Link to={`/project/${prevProject.id}`} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Previous project">
+            <ChevronLeft className="h-5 w-5" />
+            <span className="hidden sm:inline">Previous</span>
+          </Link>
+        ) : (
+          <div className="w-20" />
+        )}
         <div className="text-sm font-medium">
           <span>{currentIndex + 1}</span>
           <span className="text-muted-foreground"> / </span>
           <span>{projectsData.length}</span>
         </div>
-        <Link to={`/project/${nextProject.id}`} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Next project">
-          <span className="hidden sm:inline">Next</span>
-          <ChevronRight className="h-5 w-5" />
-        </Link>
+        {nextProject ? (
+          <Link to={`/project/${nextProject.id}`} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors" aria-label="Next project">
+            <span className="hidden sm:inline">Next</span>
+            <ChevronRight className="h-5 w-5" />
+          </Link>
+        ) : (
+          <div className="w-20" />
+        )}
       </div>
 
       <div className="flex justify-between items-center py-3 px-6 bg-muted/30">
