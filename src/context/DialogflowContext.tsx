@@ -22,12 +22,9 @@ export const DialogflowProvider: React.FC<{ children: React.ReactNode }> = ({
     
     // In the future, you would initialize the Dialogflow client here
     setIsInitialized(true);
-    
-    console.log('Dialogflow session initialized:', newSessionId);
-    
+
     // Clean up function
     return () => {
-      console.log('Dialogflow session cleanup');
       // Add any cleanup logic here
     };
   }, []);

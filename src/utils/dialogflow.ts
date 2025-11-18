@@ -8,7 +8,7 @@ interface DialogflowResponse {
 }
 
 export async function sendToDialogflow(
-  message: string
+  _message: string
 ): Promise<DialogflowResponse> {
   try {
     // This is where you would normally make an API call to your backend
@@ -16,9 +16,7 @@ export async function sendToDialogflow(
     
     // For development/demo purposes, we're just simulating a response
     // In production, you would replace this with actual API calls
-    
-    console.log(`Sending message to Dialogflow: ${message}`);
-    
+
     // Simulate API delay
     await new Promise(resolve => setTimeout(resolve, 700));
     

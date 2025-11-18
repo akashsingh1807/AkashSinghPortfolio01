@@ -2,6 +2,13 @@
 /**
  * Main Application Component
  * Provides routing, global providers, and error handling for the entire application
+ *
+ * Architecture:
+ * - React Query for server state management
+ * - React Router for client-side routing
+ * - Theme provider for dark/light mode
+ * - Chat provider for conversational AI
+ * - Error boundary for graceful error handling
  */
 
 import React, { Suspense } from 'react';

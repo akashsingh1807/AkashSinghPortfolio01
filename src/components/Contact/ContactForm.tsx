@@ -55,9 +55,7 @@ const ContactForm = () => {
       try {
         emailjs.init(import.meta.env.VITE_EMAILJS_USER_ID);
         setEmailjsInitialized(true);
-        console.log('EmailJS initialized successfully');
       } catch (error) {
-        console.error('Failed to initialize EmailJS:', error);
         toast({
           title: "Initialization Error",
           description: "Failed to initialize the contact form service.",
@@ -79,8 +77,6 @@ const ContactForm = () => {
     setIsSubmitting(true);
 
     try {
-      console.log('Attempting to send email with EmailJS...');
-      
       // Try EmailJS first
       const templateParams = {
         from_name: formState.name,
@@ -90,13 +86,11 @@ const ContactForm = () => {
         reply_to: formState.email,
       };
 
-      const response = await emailjs.send(
+      await emailjs.send(
           EMAILJS_SERVICE_ID,
           EMAILJS_TEMPLATE_ID,
           templateParams
       );
-      
-      console.log('EmailJS sent successfully:', response);
 
       toast({
         title: "Message sent successfully!",
@@ -135,7 +129,6 @@ const ContactForm = () => {
         });
 
         if (formspreeResponse.ok) {
-          console.log('Formspree sent successfully');
           toast({
             title: "Message sent successfully!",
             description: "Thank you for your message. I'll get back to you soon.",

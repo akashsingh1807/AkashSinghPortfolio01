@@ -13,8 +13,6 @@ export const handleChatRequest = async (
       throw new Error('OpenRouter API key not configured');
     }
 
-    console.log('Using environment API key');
-
     const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {

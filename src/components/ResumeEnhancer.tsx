@@ -205,7 +205,6 @@ export const ResumeEnhancer: React.FC = () => {
       });
 
       // File generation is now handled by the ResumeTemplates component
-      console.log('Download initiated for format:', format);
 
       await new Promise(resolve => setTimeout(resolve, 500));
       setProcessingState({

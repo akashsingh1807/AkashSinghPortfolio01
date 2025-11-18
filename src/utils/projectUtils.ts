@@ -1,5 +1,8 @@
 
-// This file contains utility functions for handling project data
+/**
+ * Utility functions and types for handling project data
+ * Provides centralized project information management
+ */
 
 export interface ProjectType {
   id: number;
@@ -13,6 +16,10 @@ export interface ProjectType {
 }
 
 
+/**
+ * Array of all projects displayed on the portfolio
+ * Ordered by display priority (first project appears at the top)
+ */
 export const projectsData: ProjectType[] = [
   {
     id: 1,
@@ -165,5 +172,8 @@ export const projectsData: ProjectType[] = [
   },
 ];
 
-// Fallback image in case the original image fails to load
+/**
+ * Fallback image URL used when project images fail to load
+ * Provides a consistent fallback experience across the portfolio
+ */
 export const fallbackImage = "https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg";

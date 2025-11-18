@@ -15,7 +15,7 @@ import {
   createSystemPrompt,
   sanitizeUserInput,
   shouldUseAI
-} from '@/utils/chatbot';
+} from '@/utils/chatbot/';
 import { logger } from '@/utils/logger';
 
 interface ChatProviderProps {

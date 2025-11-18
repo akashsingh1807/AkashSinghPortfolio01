@@ -14,6 +14,7 @@ import {
 } from '@/types/resumeBuilder';
 import { ResumeTemplate } from '@/types/resume';
 import { v4 as uuidv4 } from 'uuid';
+import { validateResume } from '@/utils/resumeValidation';
 
 // Initial state
 const initialState: ResumeBuilderState = {
@@ -524,113 +525,7 @@ export const ResumeBuilderProvider: React.FC<{ children: React.ReactNode }> = ({
     },
     resetBuilder: () => dispatch({ type: 'RESET_BUILDER' }),
     validateForm: (): FormValidation => {
-      const errors: Record<string, string> = {};
-      const warnings: Record<string, string> = {};
-
-      // Validate Personal Information
-      const personalInfo = state.resumeData.personalInfo;
-      if (!personalInfo?.name?.trim()) {
-        errors.name = 'Full name is required';
-      }
-      if (!personalInfo?.email?.trim()) {
-        errors.email = 'Email address is required';
-      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(personalInfo.email)) {
-        errors.email = 'Please enter a valid email address';
-      }
-      if (!personalInfo?.phone?.trim()) {
-        errors.phone = 'Phone number is required';
-      } else if (!/^[\+]?[1-9][\d]{0,15}$/.test(personalInfo.phone.replace(/[\s\-\(\)]/g, ''))) {
-        warnings.phone = 'Phone number format may not be recognized by all systems';
-      }
-      if (!personalInfo?.location?.trim()) {
-        warnings.location = 'Location helps employers understand your availability';
-      }
-
-      // Validate Professional Summary
-      const summary = state.resumeData.summary;
-      if (!summary?.trim()) {
-        errors.summary = 'Professional summary is required';
-      } else if (summary.length < 50) {
-        warnings.summary = 'Consider expanding your summary to at least 50 characters for better impact';
-      } else if (summary.length > 500) {
-        warnings.summary = 'Consider shortening your summary to under 500 characters for better readability';
-      }
-
-      // Validate Work Experience
-      const experience = state.resumeData.experience || [];
-      if (experience.length === 0) {
-        errors.experience = 'At least one work experience entry is required';
-      } else {
-        experience.forEach((exp, index) => {
-          if (!exp.position?.trim()) {
-            errors[`experience_${index}_position`] = `Position title is required for experience entry ${index + 1}`;
-          }
-          if (!exp.company?.trim()) {
-            errors[`experience_${index}_company`] = `Company name is required for experience entry ${index + 1}`;
-          }
-          if (!exp.startDate) {
-            errors[`experience_${index}_startDate`] = `Start date is required for experience entry ${index + 1}`;
-          }
-          if (!exp.description || exp.description.length === 0) {
-            warnings[`experience_${index}_description`] = `Consider adding job responsibilities for experience entry ${index + 1}`;
-          }
-        });
-      }
-
-      // Validate Education
-      const education = state.resumeData.education || [];
-      if (education.length === 0) {
-        errors.education = 'At least one education entry is required';
-      } else {
-        education.forEach((edu, index) => {
-          if (!edu.degree?.trim()) {
-            errors[`education_${index}_degree`] = `Degree is required for education entry ${index + 1}`;
-          }
-          if (!edu.field?.trim()) {
-            errors[`education_${index}_field`] = `Field of study is required for education entry ${index + 1}`;
-          }
-          if (!edu.institution?.trim()) {
-            errors[`education_${index}_institution`] = `Institution name is required for education entry ${index + 1}`;
-          }
-        });
-      }
-
-      // Validate Skills
-      const skills = state.resumeData.skills || [];
-      if (skills.length === 0) {
-        errors.skills = 'At least one skill is required';
-      } else if (skills.length < 5) {
-        warnings.skills = 'Consider adding more skills (recommended: 8-15 skills)';
-      } else if (skills.length > 20) {
-        warnings.skills = 'Consider reducing skills to focus on most relevant ones';
-      }
-
-      // Validate Template Selection
-      if (!state.selectedTemplate) {
-        errors.template = 'Please select a resume template';
-      }
-
-      // ATS Optimization Checks
-      const allText = [
-        personalInfo?.name || '',
-        summary || '',
-        ...experience.flatMap(exp => [exp.position, exp.company, ...(exp.description || [])]),
-        ...education.flatMap(edu => [edu.degree, edu.field, edu.institution]),
-        ...skills
-      ].join(' ').toLowerCase();
-
-      const hasActionVerbs = /\b(achieved|managed|led|developed|created|improved|increased|reduced|implemented|designed|coordinated|supervised|analyzed|optimized|streamlined)\b/.test(allText);
-      if (!hasActionVerbs) {
-        warnings.ats_optimization = 'Consider using action verbs (achieved, managed, led, etc.) for better ATS compatibility';
-      }
-
-      const isValid = Object.keys(errors).length === 0;
-
-      return {
-        isValid,
-        errors,
-        warnings
-      };
+      return validateResume(state);
     }
   };
 
